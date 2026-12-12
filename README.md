@@ -2,7 +2,7 @@
 
 Ask Claude Code, Codex or Cursor which pages lost Google clicks, what changed around the same time and which pages to leave alone until a release has had time to settle.
 
-[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.3.0**. The server ships with the [desktop app](https://slyfar.com/download/).
+[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.4.0**. The server ships with the [desktop app](https://slyfar.com/download/).
 
 [Try the browser demo](https://slyfar.com/demo/) · [Connect an agent](SETUP.md) · [Read the examples](EXAMPLES.md) · [Licence terms](https://slyfar.com/licence/)
 
@@ -15,6 +15,10 @@ Replace `example.com` with a site you track. Give the agent [read-only access](S
 | Question | Tools to use |
 | --- | --- |
 | Which sites need attention this morning? | `sites_find`, `daily_brief`, `portfolio_brief` |
+| Which page should we investigate this week? | [`weekly_review`](EXAMPLES.md#choose-one-investigation) |
+| Has a competing page changed since the last check? | `competitor_history` |
+| Which AI answers cited the site? | `citation_history` |
+| What happened to the change we asked an agent to make? | `verification_trail` |
 | Which pages and queries moved? | `search_changes`, `investigate_search` |
 | Which titles, headings, canonical URLs, links or page text changed between saved checks? | `page_changes` |
 | Did organic visits move too? | `organic_traffic` for a linked Google Analytics 4 property |
@@ -28,7 +32,7 @@ The menu page lost 59 clicks worldwide. That figure covers more countries than t
 
 ## Access and cost
 
-- **27 tools** are listed by the server. 14 are read-only. A read token can access every site in the workspace. Give each trusted agent a separate token.
+- **31 tools** are listed by the server. 18 are read-only. A read token can access every site in the workspace. Give each trusted agent a separate token.
 - **The desktop licence includes the server.** Creating an agent token needs an active licence. See [pricing](https://slyfar.com/pricing/) or explore [the sample workspace](https://slyfar.com/demo/) without an account.
 - **Paid data is optional.** The examples read stored data. Running paid checks requires a write grant, provider credentials and available spend budget.
 - **Choose what to share.** Slyfar keeps the workspace on your computer. An agent can send the results it reads to its model provider. Review that provider’s data settings before sharing client information.

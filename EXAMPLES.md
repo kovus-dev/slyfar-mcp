@@ -24,6 +24,40 @@ For a longer comparison across two named sites, use the same length for both. Ch
 { "name": "portfolio_brief", "arguments": { "sites": ["example.com", "second.example"], "days": 28 } }
 ```
 
+## Choose one investigation
+
+```json
+{ "name": "weekly_review", "arguments": { "sites": ["example.com", "second.example"] } }
+```
+
+Choose up to five exact sites. Each site contributes at most one eligible page from its five largest measured losses. Compare two weeks of final Search Console data. The property may use a country filter. Page figures are worldwide. Check the two date ranges for each site before comparing the results.
+
+A proposed Work Order stays in chat. If a page already has a freeze or an outstanding order, leave it alone. When no draft is possible, read each site's next check. Missing or partial data can make a comparison unreliable.
+
+## Compare a competing page
+
+```json
+{ "name": "competitor_history", "arguments": { "site": "example.com", "limit": 5 } }
+```
+
+Read the previous and latest saved checks. Note any failed check between them. A title edit and a move in search position can coincide. Use the recorded dates to decide what to inspect next.
+
+## Compare AI citations
+
+```json
+{ "name": "citation_history", "arguments": { "site": "example.com", "limit": 5 } }
+```
+
+Keep mentions separate from links. Compare counts and assessed sample sizes only for comparable runs. A change in engine, collection method or search settings can start a different series. The result omits prompt text and raw answers.
+
+## Follow a Work Order
+
+```json
+{ "name": "verification_trail", "arguments": { "site": "example.com", "limit": 5 } }
+```
+
+Choose a returned order and pass its ID as `workOrderId` on the next call. Check the investigation dates, submitted revision and merge. Wait for the owner to confirm when the change went live. Review the live checks and the search evidence before drawing conclusions. Only the owner signs off.
+
 ## Investigate a decline
 
 ```json

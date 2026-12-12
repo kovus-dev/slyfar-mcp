@@ -73,7 +73,7 @@ Restart the agent after changing its configuration. In **First read**, select it
 
 > Use Slyfar’s `sites_find` to look for example.com. Tell me whether Search Console and Analytics are linked. Don’t run a snapshot or make changes.
 
-Use your own domain. Look for **Read verified** and the successful call under **First read**. The connection test checks the local server. Only a successful agent read with the selected profile verifies that profile. Once the site matches, try [a decline investigation](EXAMPLES.md#investigate-a-decline).
+Use your own domain. Look for **Read verified** and the successful call under **First read**. The connection test checks the local server. Only a successful agent read with the selected profile verifies that profile. Once the site matches, ask for [one weekly priority](EXAMPLES.md#choose-one-investigation) or [trace a decline](EXAMPLES.md#investigate-a-decline). A read-only profile can propose a Work Order in chat. You can keep the profile read-only throughout the review and open the investigation yourself in the desktop app.
 
 | Symptom | Next check |
 | --- | --- |

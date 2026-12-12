@@ -223,6 +223,140 @@
       }
     },
     {
+      "name": "weekly_review",
+      "description": "Choose one next investigation across one to five sites. Compare seven final days with the preceding week, check worldwide page evidence and freezes, and return a proposed draft when supported. Uses stored data. No jobs, edits, orders or spend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+            },
+            "description": "Exact site slugs, domains or IDs to compare."
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Prioritise saved weekly evidence",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "competitor_history",
+      "description": "Compare saved checks of competing pages, including title, heading, canonical, word count and matched ranking observations. No new crawl or paid lookup. A timing match cannot establish cause.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "limit": {
+            "description": "Maximum records to show. Defaults to 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Compare competitor pages and rankings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "citation_history",
+      "description": "Compare saved AI mentions and citations for like-for-like samples. Returns assessed counts, changed domains and coverage by engine, source and location. Omits private prompts and raw answers. No new AI requests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "limit": {
+            "description": "Maximum records to show. Defaults to 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Compare saved AI citations",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "verification_trail",
+      "description": "Trace Work Orders from the original search evidence through submission, merge, confirmed deployment, live checks and the owner’s verdict. Show missing evidence. Reads records only and cannot confirm deployment or sign off a verdict.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "limit": {
+            "description": "Maximum records to show. Defaults to 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "workOrderId": {
+            "description": "One Work Order belonging to the selected site.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Trace a fix through deployment and review",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "page_changes",
       "description": "Review recent changes to titles, headings, canonicals, text and internal links from saved crawls. Compare worldwide page clicks before and after the observation interval when available. Timing alone cannot establish cause. Reads local records only.",
       "inputSchema": {
@@ -1054,6 +1188,57 @@
               ]
             }
           },
+          "investigation": {
+            "description": "Exact page comparison from weekly_review. Checked against stored evidence before creation.",
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "preStart": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "preEnd": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "postStart": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "postEnd": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "preClicks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "postClicks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "path",
+              "preStart",
+              "preEnd",
+              "postStart",
+              "postEnd",
+              "preClicks",
+              "postClicks"
+            ],
+            "additionalProperties": false
+          },
           "briefMd": {
             "description": "Optional custom brief markdown.",
             "type": "string",
@@ -1080,7 +1265,7 @@
             "maxLength": 120
           },
           "forceOverrideFreeze": {
-            "description": "Explicitly override an active release read-back freeze.",
+            "description": "Owner only. Agent profiles must leave this false.",
             "type": "boolean"
           },
           "status": {

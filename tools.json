@@ -223,6 +223,64 @@
       }
     },
     {
+      "name": "site_history",
+      "description": "See how a tracked site stood on a particular date or compare two saved periods. Includes dated Search Console, organic and AI traffic, AI answers and citations, rankings, page checks and release evidence. No new collection or spend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days in each period. Use 1 for a single date. Defaults to 28.",
+            "type": "number",
+            "enum": [
+              1,
+              7,
+              14,
+              28,
+              90
+            ]
+          },
+          "endDate": {
+            "description": "Last date to include, YYYY-MM-DD. Defaults to the latest available reporting date.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "compareEndDate": {
+            "description": "Last date of the comparison, before the first selected day. Defaults to the preceding period.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "detail": {
+            "description": "Overview, selected period by day, or page and query changes.",
+            "type": "string",
+            "enum": [
+              "summary",
+              "daily",
+              "changes"
+            ]
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Compare site history by date",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "next_best_action",
       "description": "Rank one to five sites by evidence, confidence and current holds. Return the top decision, why it won, how to verify it and one follow-up read. A small loss can mean wait. Saved data only.",
       "inputSchema": {

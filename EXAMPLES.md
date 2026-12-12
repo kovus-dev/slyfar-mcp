@@ -24,6 +24,14 @@ For a longer comparison across two named sites, use the same length for both. Ch
 { "name": "portfolio_brief", "arguments": { "sites": ["example.com", "second.example"], "days": 28 } }
 ```
 
+## Compare two dates
+
+```json
+{ "name": "site_history", "arguments": { "site": "example.com", "days": 1, "endDate": "2026-12-09", "compareEndDate": "2026-12-02" } }
+```
+
+Choose dates covered by your workspace. Read the saved Search Console and Analytics totals, rankings and AI visibility observations for both days. For longer periods use 7, 14, 28 or 90 days. Ask for `detail` of `daily` to inspect the selected dates, or `changes` for page and query movements. Look for missing days and uneven sampling before interpreting a change.
+
 ## Where should I spend my next hour?
 
 ```json

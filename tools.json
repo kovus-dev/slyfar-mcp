@@ -223,6 +223,100 @@
       }
     },
     {
+      "name": "weekly_intelligence",
+      "description": "Summarise the same two final weeks across one to five tracked sites. Show gains, concerns, coverage, competitor movements and release checkpoints. No jobs, spend or changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+            },
+            "description": "Exact site slugs, domains or IDs to include."
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Compare weekly site performance",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "site_learning",
+      "description": "Read numbered watch rows and 7, 14 and 28-day release checkpoints for one site. Owner notes, queries and URLs stay private. Use nextExperimentOffset to continue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "experimentOffset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Review watches and release experiments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rival_monitor",
+      "description": "Compare saved competitor page changes, matched rank positions and citations in AI answers. Reports dates and stale or missing observations. No fresh collection or spend. Continue with nextOffset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Review competitor changes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "site_history",
       "description": "See how a tracked site stood on a particular date or compare two saved periods. Includes dated Search Console, organic and AI traffic, AI answers and citations, rankings, page checks and release evidence. No new collection or spend.",
       "inputSchema": {

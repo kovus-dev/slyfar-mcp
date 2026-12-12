@@ -24,6 +24,26 @@ For a longer comparison across two named sites, use the same length for both. Ch
 { "name": "portfolio_brief", "arguments": { "sites": ["example.com", "second.example"], "days": 28 } }
 ```
 
+## Review the week
+
+```json
+{ "name": "weekly_intelligence", "arguments": { "sites": ["example.com", "example.org"] } }
+```
+
+Choose one to five tracked sites. Check the two weekly date ranges, look for incomplete evidence and read the reason behind each next step. Ignore counts marked unavailable.
+
+```json
+{ "name": "site_learning", "arguments": { "site": "example.com" } }
+```
+
+Use the numbered rows in Watchlist and the release numbers in Experiments to identify the evidence. Private notes and watch values stay in the desktop app. Use the next experiment offset to continue. A completed checkpoint cannot establish cause.
+
+```json
+{ "name": "rival_monitor", "arguments": { "site": "example.com" } }
+```
+
+Check the dates, whether rank and citation samples match, and how much evidence is missing. Use the next offset to review more domains. These calls read saved data only.
+
 ## Compare two dates
 
 ```json

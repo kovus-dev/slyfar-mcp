@@ -6,7 +6,7 @@ Slyfar runs a Streamable HTTP MCP server on your computer. Use a client running 
 
 1. [Install Slyfar](https://slyfar.com/download/), enter your licence key and start the background service.
 2. Follow the [Google setup guide](https://slyfar.com/guide/#google). Add a site, select its Search Console property and let the initial snapshot finish. Link Google Analytics 4 if you want organic sessions and landing pages too.
-3. Open **Settings › Agents and MCP**. Check that **MCP listening** appears and note the address. The examples use `http://127.0.0.1:43287/mcp`. Substitute the address from Settings if it differs.
+3. Open **Settings › Agents and MCP**. Check that **MCP listening** appears and note the address. From Slyfar 1.2, use **Test connection** in MCP Command Centre to check the local endpoint. The examples use `http://127.0.0.1:43287/mcp`. Substitute the address from Settings if it differs.
 4. Under **Agent access**, give the token a label, leave **Read only** selected and choose **Create Token**. Save the token straight away. It is shown once.
 
 A read token covers the whole workspace. Asking the agent about a single site narrows the task, but the token can still read the other sites. Create separate tokens for each trusted client.

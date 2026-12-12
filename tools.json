@@ -188,7 +188,7 @@
     },
     {
       "name": "investigate_search",
-      "description": "Trace a Google Search decline across two final periods. See daily clicks, declining pages, queries observed on each page, other URLs for the same searches, releases and active freezes. Uses stored data only.",
+      "description": "Trace a Google Search decline across two final periods. Search Autopsy ranks impression and click-through rate changes for the site and each declining page. See daily clicks, paired queries, overlapping URLs, releases and active freezes. Uses stored data only.",
       "inputSchema": {
         "type": "object",
         "properties": {

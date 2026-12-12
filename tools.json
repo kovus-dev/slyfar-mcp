@@ -223,6 +223,38 @@
       }
     },
     {
+      "name": "page_changes",
+      "description": "Review recent changes to titles, headings, canonicals, text and internal links from saved crawls. Compare worldwide page clicks before and after the observation interval when available. Timing alone cannot establish cause. Reads local records only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "limit": {
+            "description": "Most recent observations to include. Defaults to 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Compare saved page observations",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "query",
       "description": "Run one read-only SQL SELECT over the curated views (v_sites, v_triage_inbox, v_gsc_daily, v_gsc_segments, v_gsc_reconciliation, v_quick_wins, v_cannibalisation, v_rank_history, v_ga4_daily, v_releases, v_release_proposals, v_work_orders, v_work_order_pages, v_work_order_page_evidence, v_work_order_page_queries, v_facts, v_local_proof, v_visibility, v_spend_ledger). Allowed: WITH, joins, window functions, LIKE/GLOB, json_each/json_tree and the -> / ->> operators. Refused, with the reason: writes, DDL, ATTACH, PRAGMA, extensions, other tables and more than one statement. Read the resource slyfar://schema/views for each view's columns, types, row grain and what null means. Results say how many rows came back and whether more exist; pass `nextCursor` back as `cursor` for the next page (add an ORDER BY on a unique column so pages are stable). Runs in a separate process stopped after 2 s; oversized rows come back as evidence_read handles.",
       "inputSchema": {
@@ -589,7 +621,7 @@
     },
     {
       "name": "release_manage",
-      "description": "Log a git/PR site release, set or lift a route freeze, or compute and sign off a lag-aware Pre/Post Read-Back Verdict Card.",
+      "description": "Log a deployed release, set a route freeze or evaluate its search results. Only the owner can lift a freeze, change its end date or sign off a verdict.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -602,7 +634,7 @@
               "evaluate_verdict",
               "sign_off_verdict"
             ],
-            "description": "Release lifecycle operation."
+            "description": "Agents can log, set_freeze or evaluate_verdict. The owner handles lift_freeze and sign_off_verdict."
           },
           "siteUid": {
             "description": "Site UID.",
@@ -658,7 +690,7 @@
             }
           },
           "postCrawlReadDate": {
-            "description": "Target read-back / freeze end date YYYY-MM-DD.",
+            "description": "Read-back date YYYY-MM-DD. Only the owner can change the date on an existing freeze.",
             "anyOf": [
               {
                 "type": "string",

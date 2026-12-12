@@ -43,6 +43,14 @@ To change the window, choose 7, 14, 28 or 90 days for `investigate_search`.
 
 From Slyfar 1.2, read `autopsy.factors` to compare the estimated contributions of impression volume and click-through rate. These estimates explain the arithmetic behind a change in clicks. They cannot establish why Google showed a page less often or whether a release caused the change. If the breakdown is unavailable, use the coverage notes before drawing conclusions.
 
+## Check other edits around a release
+
+```json
+{ "name": "page_changes", "arguments": { "site": "example.com", "limit": 10 } }
+```
+
+Compare the earlier and later crawl for each page. The edit could have happened anywhere between them. Check the recording dates and any linked release. Only compare search results when both windows have complete data. Missing observations leave a gap. A change in clicks alone cannot tell you which edit made a difference.
+
 ## Compare organic sessions
 
 If Google Analytics 4 is linked, copy `dataThrough` from a successful search comparison into `endDate`. The date below is illustrative. Skip this comparison if you have no final search date.

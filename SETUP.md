@@ -6,8 +6,8 @@ Slyfar runs a Streamable HTTP MCP server on your computer. Use a client running 
 
 1. [Install Slyfar](https://slyfar.com/download/), enter your licence key and start the background service.
 2. Follow the [Google setup guide](https://slyfar.com/guide/#google). Add a site, select its Search Console property and let the initial snapshot finish. Link Google Analytics 4 if you want organic sessions and landing pages too.
-3. Open **Settings › Agents and MCP**. Check that **MCP listening** appears and note the address. From Slyfar 1.2, use **Test connection** in MCP Command Centre to check the local endpoint. The examples use `http://127.0.0.1:43287/mcp`. Substitute the address from Settings if it differs.
-4. Under **Agent access**, give the token a label, leave **Read only** selected and choose **Create Token**. Save the token straight away. It is shown once.
+3. Open **Settings › Agents and MCP**. Check that **MCP listening** appears and note the address. Use **Test connection** in MCP Command Centre to check the local endpoint. The examples use `http://127.0.0.1:43287/mcp`. Substitute the address from Settings if it differs.
+4. Under **Token label and access**, give the token a label, leave **Read only** selected and choose **Create Token**. Save the token straight away. It is shown once.
 
 A read token covers the whole workspace. Asking the agent about a single site narrows the task, but the token can still read the other sites. Create separate tokens for each trusted client.
 
@@ -69,11 +69,11 @@ Merge the `slyfar` entry under `mcpServers` in `~/.cursor/mcp.json`. Use your us
 
 ## 3. Verify the connection
 
-Restart the agent after changing its configuration. Ask it to run this read-only check.
+Restart the agent after changing its configuration. In **First read**, select its profile and copy the check into your agent. You can also ask it directly.
 
-> Call Slyfar’s `status`, then use `sites_find` to look for example.com. Tell me whether Search Console and Analytics are linked. Don’t run a snapshot or make changes.
+> Use Slyfar’s `sites_find` to look for example.com. Tell me whether Search Console and Analytics are linked. Don’t run a snapshot or make changes.
 
-Use your own domain. If the agent finds the right site, try [a decline investigation](EXAMPLES.md#investigate-a-decline).
+Use your own domain. Look for **Read verified** and the successful call under **First read**. The connection test checks the local server. Only a successful agent read with the selected profile verifies that profile. Once the site matches, try [a decline investigation](EXAMPLES.md#investigate-a-decline).
 
 | Symptom | Next check |
 | --- | --- |

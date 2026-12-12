@@ -36,7 +36,7 @@
     },
     {
       "name": "daily_brief",
-      "description": "Start the day with recent alerts, priority Inbox actions, weekly Google clicks, leading organic sources and landing pages and active release freezes. Uses local data for the named sites only.",
+      "description": "Start the day with recent alerts, verified fixes, saved watch changes, priority Inbox actions, weekly Google clicks, leading organic sources and landing pages and active release freezes. Uses local data for the named sites only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -310,6 +310,154 @@
       },
       "annotations": {
         "title": "Review competitor changes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "investigate_period",
+      "description": "Follow a change across two exact windows. Read numbered search rows, paired queries and pages, reconciled GA4 splits, matched ranks, competitor pages or saved watches. No collection or spend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days per period. Defaults to 28.",
+            "type": "number",
+            "enum": [
+              1,
+              7,
+              14,
+              28,
+              90
+            ]
+          },
+          "endDate": {
+            "description": "Last date to include, YYYY-MM-DD.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "compareEndDate": {
+            "description": "Last date of an earlier, non-overlapping comparison period.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "search",
+              "traffic",
+              "rivals",
+              "watches"
+            ]
+          },
+          "rowRef": {
+            "description": "Reference from an unpaired search row for these dates. Returns exact worldwide pairs.",
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$"
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Investigate two selected periods",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fix_history",
+      "description": "Read numbered crawl findings and later checks. Distinguish open, unconfirmed and verified fixes. Use nextOffset to continue. No crawl is started.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Review verified and outstanding fixes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "answer_trends",
+      "description": "Compare matched AI mentions, citations and owner-reviewed recommendations by engine. Only complete samples contribute to each metric. Prompts, saved answers and URLs stay private. Continue with nextOffset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days per period. Defaults to 28.",
+            "type": "number",
+            "enum": [
+              1,
+              7,
+              14,
+              28,
+              90
+            ]
+          },
+          "endDate": {
+            "description": "Last date to include, YYYY-MM-DD.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "compareEndDate": {
+            "description": "Last date of an earlier, non-overlapping comparison period.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Compare mentions, citations and recommendations",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,

@@ -52,6 +52,30 @@ Check the dates, whether rank and citation samples match, and how much evidence 
 
 Choose dates covered by your workspace. Read the saved Search Console and Analytics totals, rankings and AI visibility observations for both days. For longer periods use 7, 14, 28 or 90 days. Ask for `detail` of `daily` to inspect the selected dates, or `changes` for page and query movements. Look for missing days and uneven sampling before interpreting a change.
 
+## Follow a decline
+
+Replace the site and dates. Keep the same end dates when you move from search results to traffic, ranking checks, watched pages or AI answers.
+
+```json
+{"name":"investigate_period","arguments":{"site":"example.com","days":7,"endDate":"2026-12-09","compareEndDate":"2026-11-11","section":"search"}}
+```
+
+Match the numbered rows in **Site history › Compare dates**. Pass a returned `rowRef` back in the same search call to follow a query to its measured pages or a page to its queries. The breakdown is worldwide. If the rows change or the server restarts, read them again. For the other tabs, change `section` to `traffic`, `rivals` or `watches` and leave out `rowRef`.
+
+```json
+{"name":"answer_trends","arguments":{"site":"example.com","days":7,"endDate":"2026-12-09","compareEndDate":"2026-11-11"}}
+```
+
+Check the number of matched samples for each measure. Recommendations need an explicit review in the desktop app. Missing reviews do not count as negative answers.
+
+```json
+{"name":"fix_history","arguments":{"site":"example.com"}}
+```
+
+Check the detection and recheck dates. This list uses crawl history independently of the selected weeks. A verified fix means that specific issue passed a later check. It cannot establish that traffic recovered. For both answer and fix results, pass `nextOffset` as `offset` until it is null.
+
+Ask the `follow-through` prompt for one proposal, the evidence that could disprove it and a date to check again. Leave the proposal in chat for review.
+
 ## Where should I spend my next hour?
 
 ```json

@@ -1,4 +1,4 @@
-# Slyfar 1.7.0 · 40 MCP tools
+# Slyfar 1.8.0 · 43 MCP tools
 
 The [full catalogue](tools.json) contains the names, descriptions, JSON input schemas and annotations returned by MCP `tools/list`. Search it for a tool name to see the accepted arguments. The table lists fields marked as required by each schema. Some actions also need a site, job or other identifier at runtime.
 
@@ -15,6 +15,9 @@ The [full catalogue](tools.json) contains the names, descriptions, JSON input sc
 | `weekly_intelligence` | Compare weekly site performance | `sites` |
 | `site_learning` | Review watches and release experiments | `site` |
 | `rival_monitor` | Review competitor changes | `site` |
+| `investigate_period` | Investigate two selected periods | `site` |
+| `fix_history` | Review verified and outstanding fixes | `site` |
+| `answer_trends` | Compare mentions, citations and recommendations | `site` |
 | `site_history` | Compare site history by date | `site` |
 | `next_best_action` | Choose the next investigation | `sites` |
 | `opportunity_watch` | Recheck a page or site | `site` |

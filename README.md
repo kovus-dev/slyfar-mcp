@@ -1,0 +1,35 @@
+# Slyfar · Google Search Console MCP server
+
+Ask Claude Code, Codex or Cursor which pages lost Google clicks, what changed around the same time and which pages to leave alone until a release has had time to settle.
+
+[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.1.0**. The server ships with the [desktop app](https://slyfar.com/download/).
+
+[Try the browser demo](https://slyfar.com/demo/) · [Connect an agent](SETUP.md) · [Read the examples](EXAMPLES.md) · [Licence terms](https://slyfar.com/licence/)
+
+## Start with a question
+
+> Use Slyfar to look at example.com. Compare the last 28 complete days of Google clicks with the previous 28. Show the dates, country filter and any gaps. Which pages lost clicks? Did the drop begin before or after a release? Check for frozen pages, make no edits and spend nothing.
+
+Replace `example.com` with a site you track. Give the agent [read-only access](SETUP.md) and wait for the initial collection to finish.
+
+| Question | Tools to use |
+| --- | --- |
+| Which sites need attention this morning? | `sites_find`, `daily_brief`, `portfolio_brief` |
+| Which pages and queries moved? | `search_changes`, `investigate_search` |
+| Did organic visits move too? | `organic_traffic` for a linked Google Analytics 4 property |
+| How much history have I saved? | `query` over the local Search Console views |
+
+## A worked example
+
+In the [sample café investigation](https://slyfar.com/search-console-mcp/#ask), Australian clicks fell from 614 to 464. The drop had already started when the team changed the menu on 4 December. The timeline gives the team a reason to look at earlier changes.
+
+The menu page lost 59 clicks worldwide. That figure covers more countries than the Australian total, so subtracting 59 from the Australian loss would be misleading. The [example calls](EXAMPLES.md) show how to check both scopes.
+
+## Access and cost
+
+- **26 tools** are listed by the server. 13 are read-only. A read token can access every site in the workspace. Give each trusted agent a separate token.
+- **The desktop licence includes the server.** Creating an agent token needs an active licence. See [pricing](https://slyfar.com/pricing/) or explore [the sample workspace](https://slyfar.com/demo/) without an account.
+- **Paid data is optional.** The examples read stored data. Running paid checks requires a write grant, provider credentials and available spend budget.
+- **Choose what to share.** Slyfar keeps the workspace on your computer. An agent can send the results it reads to its model provider. Review that provider’s data settings before sharing client information.
+
+[Desktop setup](https://slyfar.com/guide/) · [Deploy verification guide](https://slyfar.com/guide/verify-seo-changes/) · [Privacy](https://slyfar.com/privacy/) · [Support](https://slyfar.com/support/)

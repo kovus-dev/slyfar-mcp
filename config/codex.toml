@@ -1,0 +1,4 @@
+[mcp_servers.slyfar]
+url = "http://127.0.0.1:43287/mcp"
+http_headers = { Authorization = "Bearer <slyfar-bearer-token>" }
+tool_timeout_sec = 300

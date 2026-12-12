@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "slyfar": {
+      "url": "http://127.0.0.1:43287/mcp",
+      "headers": {
+        "Authorization": "Bearer <slyfar-bearer-token>"
+      }
+    }
+  }
+}

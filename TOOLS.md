@@ -1,0 +1,50 @@
+# Slyfar 1.1.0 · 26 MCP tools
+
+The [full catalogue](tools.json) contains the names, descriptions, JSON input schemas and annotations returned by MCP `tools/list`. Search it for a tool name to see the accepted arguments. The table lists fields marked as required by each schema. Some actions also need a site, job or other identifier at runtime.
+
+## Read the workspace
+
+| Tool | Purpose | Required fields |
+| --- | --- | --- |
+| `sites_find` | Find tracked sites | See schema |
+| `daily_brief` | Read the daily briefing | `sites` |
+| `organic_traffic` | Inspect organic traffic sources and landing pages | `site` |
+| `portfolio_brief` | Review selected sites | `sites` |
+| `search_changes` | Investigate changes in search traffic | `site` |
+| `investigate_search` | Trace a search decline | `site` |
+| `query` | Query views (read-only SQL) | `sql` |
+| `evidence_read` | Read stored evidence | `handle` |
+| `status` | Daemon status | See schema |
+| `wait` | Wait for a job | See schema |
+| `enquiries` | Enquiries for a site | See schema |
+| `work_order_get` | Get a Work Order | `id` |
+| `work_order_submission` | Read a Work Order submission | `id` |
+
+## Estimate costs before running a job
+
+| Tool | Purpose | Required fields |
+| --- | --- | --- |
+| `dfs_run` | Run DataForSEO (spends US$ unless dryRun) | `action` |
+| `prospect_audit` | Audit a prospect site (spends US$ unless dryRun) | `url` |
+
+Both tools default to `dryRun: true`. Review the estimate and remaining budget before authorising a paid request.
+
+## Change records, export or collect data
+
+| Tool | Purpose | Required fields |
+| --- | --- | --- |
+| `snapshot_run` | Run a free data snapshot | See schema |
+| `release_manage` | Log releases, freezes and verdicts | `action` |
+| `report_export` | Export a client report | See schema |
+| `work_order_create` | Create a Work Order | `kind`, `title`, `targetUrls` |
+| `work_order_claim` | Claim, renew or release a Work Order | `id` |
+| `work_order_submit` | Submit a Work Order for checks | `id` |
+| `canary_verify` | Check a live page | `url` |
+| `work_order_ask` | Ask the owner a question | `id`, `question` |
+| `work_order_attach_pr` | Attach a pull request to a Work Order | `id`, `prUrl` |
+| `work_order_cancel` | Cancel a Work Order you hold | `id` |
+| `facts_and_proof_save` | Save verified facts, local proof or decisions | `mode` |
+
+A write grant still leaves some decisions with the owner. For example, an agent cannot lift a freeze, sign off a verdict or raise a spend limit. Use the desktop app for those actions.
+
+[Read-only examples](EXAMPLES.md) · [Connect a client](SETUP.md)

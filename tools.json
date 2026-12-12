@@ -1,0 +1,1572 @@
+{
+  "tools": [
+    {
+      "name": "sites_find",
+      "description": "Find tracked sites by name, domain, slug or ID. Returns identifiers and whether Search Console and Analytics are linked, without local paths. Pass nextCursor as cursor for more.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Case-insensitive text to match. Omit to list sites.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "limit": {
+            "description": "Sites per page, default 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Find tracked sites",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "daily_brief",
+      "description": "Start the day with recent alerts, priority Inbox actions, weekly Google clicks, leading organic sources and landing pages and active release freezes. Uses local data for the named sites only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+            },
+            "description": "Only the requested sites. Resolve names with sites_find."
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Read the daily briefing",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "organic_traffic",
+      "description": "Read stored GA4 organic sessions and engaged sessions, ranked separately by source and landing page. Check coverage per dimension. Never attribute a page to a source from these independent lists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days in the reporting window. Defaults to 28.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 540
+          },
+          "endDate": {
+            "description": "Inclusive date, YYYY-MM-DD. Pass the end of a search comparison to align periods.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "limit": {
+            "description": "Rows per list. Defaults to 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Inspect organic traffic sources and landing pages",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "portfolio_brief",
+      "description": "Review one to five named sites using stored data. Compare two periods of search traffic, organic sessions and enquiries received, with coverage, health checks, urgent Inbox entries, active freezes and ranked actions. No network requests or spend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+            },
+            "description": "Only the requested sites. Use sites_find for exact identifiers."
+          },
+          "days": {
+            "description": "Days per comparison period. Defaults to 28.",
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Review selected sites",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_changes",
+      "description": "Investigate a change in Search Console traffic for one site. Compare consecutive periods and rank pages and queries by clicks gained and lost, including impressions, positions and coverage caveats. Reads local data only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days per comparison period. Defaults to 28.",
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 90
+          },
+          "limit": {
+            "description": "Results per direction and dimension, default 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Investigate changes in search traffic",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "investigate_search",
+      "description": "Trace a Google Search decline across two final periods. See daily clicks, declining pages, queries observed on each page, other URLs for the same searches, releases and active freezes. Uses stored data only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days per period. Defaults to 28.",
+            "type": "number",
+            "enum": [
+              7,
+              14,
+              28,
+              90
+            ]
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Trace a search decline",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "query",
+      "description": "Run one read-only SQL SELECT over the curated views (v_sites, v_triage_inbox, v_gsc_daily, v_gsc_segments, v_gsc_reconciliation, v_quick_wins, v_cannibalisation, v_rank_history, v_ga4_daily, v_releases, v_release_proposals, v_work_orders, v_work_order_pages, v_work_order_page_evidence, v_work_order_page_queries, v_facts, v_local_proof, v_visibility, v_spend_ledger). Allowed: WITH, joins, window functions, LIKE/GLOB, json_each/json_tree and the -> / ->> operators. Refused, with the reason: writes, DDL, ATTACH, PRAGMA, extensions, other tables and more than one statement. Read the resource slyfar://schema/views for each view's columns, types, row grain and what null means. Results say how many rows came back and whether more exist; pass `nextCursor` back as `cursor` for the next page (add an ORDER BY on a unique column so pages are stable). Runs in a separate process stopped after 2 s; oversized rows come back as evidence_read handles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32768,
+            "description": "One SELECT statement over the curated views."
+          },
+          "params": {
+            "description": "Positional parameters for ? placeholders (use them for LIKE patterns too).",
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "limit": {
+            "description": "Max rows per page (1-100, default 25). A page can hold fewer when the rows are large.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "description": "`nextCursor` from the previous page of the same query. Leave out for the first page.",
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Query views (read-only SQL)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "evidence_read",
+      "description": "Read a UTF-8 byte-ranged chunk from evidence_blobs/ or a spilled OversizedRow handle (`blob:<sha256>` or `<sha256>`). All returned text is sanitised and tagged as untrusted_text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 80,
+            "description": "Evidence handle (`blob:<sha256>` or 64-hex SHA-256)."
+          },
+          "offset": {
+            "description": "UTF-8 byte offset (code-point boundary, default 0).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "maxBytes": {
+            "description": "Chunk byte limit (1-16384).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Read stored evidence",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "status",
+      "description": "Inspect daemon health, active background runs, triage counts, DataForSEO UTC/local budget headroom, pending receipts, and credential status. Active jobs come 25 at a time: pass `activeJobsPage.nextCursor` as `jobsCursor` for more.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobsCursor": {
+            "description": "`activeJobsPage.nextCursor` from a previous call.",
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Daemon status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "wait",
+      "description": "Long-poll on a job (`jobId`) until it finishes, or on a Work Order (`workOrderId`) until its status changes (verification done, question answered, cancelled). Returns the current state when the timeout passes first; that is not an error.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "description": "Job ID returned by snapshot_run, dfs_run, report_export or prospect_audit (`job.id`).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "workOrderId": {
+            "description": "Work Order ID to follow (after work_order_submit or work_order_ask).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "sinceStatus": {
+            "description": "With workOrderId: return once the status differs from this and no verification is running. Pass the status you last saw (e.g. `submitted` from work_order_submit) so a change that already happened returns at once; default: the status when the call starts.",
+            "type": "string",
+            "enum": [
+              "draft",
+              "ready",
+              "claimed",
+              "submitted",
+              "verifying",
+              "pr_open",
+              "merged",
+              "verified_live",
+              "needs_input",
+              "held_freeze",
+              "abandoned",
+              "cancelled"
+            ]
+          },
+          "timeoutMs": {
+            "description": "Max milliseconds to wait before returning current progress (default 30000, max 120000).",
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 120000
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Wait for a job",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "snapshot_run",
+      "description": "Queue a free Search Console, Analytics, PageSpeed and site health snapshot. Provide exactly one of siteUid, slug, clientGroup or allSites. Only set allSites to true for an explicit whole-workspace request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteUid": {
+            "description": "Immutable site_uid to snapshot.",
+            "type": "string",
+            "minLength": 1
+          },
+          "slug": {
+            "description": "Site slug to snapshot.",
+            "type": "string",
+            "minLength": 1
+          },
+          "allSites": {
+            "description": "Explicitly request a snapshot of every site.",
+            "type": "boolean"
+          },
+          "clientGroup": {
+            "description": "Optional client group for batch snapshot.",
+            "type": "string",
+            "enum": [
+              "own_agency",
+              "local_client",
+              "own_app",
+              "prospect",
+              "custom"
+            ]
+          },
+          "async": {
+            "description": "Return the queued job at once (default true); false waits for it to finish.",
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Run a free data snapshot",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "dfs_run",
+      "description": "Run DataForSEO jobs (SERP+AIO, Maps 5x5/7x7 grid, bulk keyword volumes, backlinks, multi-sample LLM visibility for ChatGPT/Gemini, user_data, or free collect_pending receipt pickup). ALWAYS defaults to dryRun: true returning exact integer micro-dollar estimate and cap headroom.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "serp",
+              "maps_grid",
+              "keywords",
+              "backlinks",
+              "llm_visibility",
+              "collect_pending",
+              "user_data"
+            ],
+            "description": "DataForSEO job type."
+          },
+          "siteUid": {
+            "description": "Target site_uid.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Target site slug.",
+            "type": "string"
+          },
+          "dryRun": {
+            "description": "Preview exact micro-dollar cost and cap headroom without spending (DEFAULT: true).",
+            "type": "boolean"
+          },
+          "mode": {
+            "description": "Standard queued (cheaper, default) vs live mode.",
+            "type": "string",
+            "enum": [
+              "queued",
+              "live"
+            ]
+          },
+          "queries": {
+            "description": "SERP, Maps, or LLM visibility prompts/queries.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "keywords": {
+            "description": "Keywords for bulk keyword_overview (max 700).",
+            "maxItems": 700,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "engines": {
+            "description": "LLM visibility engines (default [\"chatgpt\", \"gemini\"]).",
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "chatgpt",
+                "gemini"
+              ]
+            }
+          },
+          "samples": {
+            "description": "Samples per prompt for llm_visibility (default 3; 1 during cost-proof run).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "forceWebSearch": {
+            "description": "Enable live web search on LLM visibility runs (default true).",
+            "type": "boolean"
+          },
+          "isCostProofRun": {
+            "description": "Run a <=2 prompt x 1 sample live cost-proof calibration before N=3 LLM visibility batches.",
+            "type": "boolean"
+          },
+          "locationCode": {
+            "description": "DataForSEO location code.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "languageCode": {
+            "description": "Language code (default en).",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 10
+          },
+          "loadAio": {
+            "description": "Include Google AI Overviews on SERP tasks.",
+            "type": "boolean"
+          },
+          "gridSize": {
+            "description": "Maps geo-grid dimension (5 or 7).",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 5
+              },
+              {
+                "type": "number",
+                "const": 7
+              }
+            ]
+          },
+          "centerLat": {
+            "description": "Geo-grid centre latitude.",
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "centerLng": {
+            "description": "Geo-grid centre longitude.",
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radiusKm": {
+            "description": "Geo-grid radius in kilometres.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "async": {
+            "description": "When dryRun is false: return the queued job at once (default true); false waits for it.",
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Run DataForSEO (spends US$ unless dryRun)",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "release_manage",
+      "description": "Log a git/PR site release, set or lift a route freeze, or compute and sign off a lag-aware Pre/Post Read-Back Verdict Card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "log",
+              "set_freeze",
+              "lift_freeze",
+              "evaluate_verdict",
+              "sign_off_verdict"
+            ],
+            "description": "Release lifecycle operation."
+          },
+          "siteUid": {
+            "description": "Site UID.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Site slug.",
+            "type": "string"
+          },
+          "releaseId": {
+            "description": "Existing release ID (required for freeze/verdict operations).",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "releaseDate": {
+            "description": "Release date YYYY-MM-DD (default today UTC).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "label": {
+            "description": "Release title, at most 160 characters (put detail in notes).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "commitSha": {
+            "description": "Optional git commit SHA.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "affectedPrefixes": {
+            "description": "Affected URL path prefixes protected by freeze.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "issues": {
+            "description": "Associated issue keys or descriptions.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "postCrawlReadDate": {
+            "description": "Target read-back / freeze end date YYYY-MM-DD.",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freezeActive": {
+            "description": "Whether to enable route freeze immediately on log.",
+            "type": "boolean"
+          },
+          "windowDays": {
+            "description": "Equal pre/post window length in days for read-back evaluation (default 14).",
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 90
+          },
+          "verdict": {
+            "description": "Explicit owner verdict on sign_off_verdict.",
+            "type": "string",
+            "enum": [
+              "worked",
+              "inconclusive",
+              "regressed",
+              "waiting_gsc_lag"
+            ]
+          },
+          "notes": {
+            "description": "Operator notes.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Log releases, freezes and verdicts",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "report_export",
+      "description": "Write the client report as one self-contained HTML file (no scripts or remote assets, prints on A4), led by enquiries received, genuine and won. PDFs come from the Slyfar app (Save as PDF) or by printing the HTML in a browser.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteUid": {
+            "description": "Site UID.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Site slug.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Output format (default html). The daemon writes HTML only; asking for a PDF returns how to make one.",
+            "type": "string",
+            "enum": [
+              "html",
+              "pdf",
+              "both"
+            ]
+          },
+          "month": {
+            "description": "Calendar month YYYY-MM in the site time zone (default: the last complete month).",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "rangeDays": {
+            "description": "Whole days ending today, used only when no month is given.",
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 365
+          },
+          "includeDraftVerdicts": {
+            "description": "Include unsigned/draft verdict cards (default false — signed-off cards only).",
+            "type": "boolean"
+          },
+          "async": {
+            "description": "Return the queued export job at once (default true); false waits for the files.",
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Export a client report",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "enquiries",
+      "description": "Enquiries for a site: received, genuine (owner marked won or lost), won, waiting for a verdict and spam, with the value of won work per currency, for a month or a run of days, against the period before and the same period last year. Unknown is null, never 0; the counting rules and time zone are included.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteUid": {
+            "description": "Site UID.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Site slug.",
+            "type": "string"
+          },
+          "month": {
+            "description": "Calendar month YYYY-MM (default: this month so far).",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "days": {
+            "description": "Whole days ending today, used only when no month is given.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 366
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Enquiries for a site",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "prospect_audit",
+      "description": "Run a no-GSC Prospect Pitch Teardown (SSRF-guarded crawl + PSI + 5x5/7x7 Maps grid + SERP AIO + 1-page pitch HTML/PDF). Supports mode \"live\" (~$0.06-$0.15, ~90s) or \"queued\" (~$0.03-$0.05, 5-20m). ALWAYS defaults to dryRun: true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Prospect homepage URL (https://...)."
+          },
+          "trade": {
+            "description": "Trade or primary service category (e.g. \"plumber\").",
+            "type": "string",
+            "maxLength": 120
+          },
+          "locality": {
+            "description": "Target locality/suburb/city.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "businessName": {
+            "description": "Prospect business name.",
+            "type": "string",
+            "maxLength": 160
+          },
+          "mode": {
+            "description": "Fast live vs cheaper queued DataForSEO mode (default queued).",
+            "type": "string",
+            "enum": [
+              "live",
+              "queued"
+            ]
+          },
+          "dryRun": {
+            "description": "Preview exact micro-dollar estimate & cap headroom without spending (DEFAULT: true).",
+            "type": "boolean"
+          },
+          "gridSize": {
+            "description": "Maps geo-grid dimension (5 or 7, default 5).",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 5
+              },
+              {
+                "type": "number",
+                "const": 7
+              }
+            ]
+          },
+          "centerLat": {
+            "description": "Geo-grid centre latitude.",
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "centerLng": {
+            "description": "Geo-grid centre longitude.",
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radiusKm": {
+            "description": "Geo-grid radius in kilometres (default 10).",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "locationCode": {
+            "description": "DataForSEO location code (default 2036).",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "queries": {
+            "description": "Optional explicit SERP/Maps queries.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "async": {
+            "description": "When dryRun is false: return the queued job at once (default true); false waits for it.",
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Audit a prospect site (spends US$ unless dryRun)",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "work_order_get",
+      "description": "Read a Work Order: status, brief, verified facts (every claim must match one), local proof (count and sample), targets, redirects, acceptance checks, canary spec, the owner's allowed paths (`workOrder.allowedPaths`: globs from the repository root the change must stay inside; null means the whole repository) and one summary per target page. The playbook is the resource in `playbook.resource` (or `evidence_read` on `playbook.handle`); the evidence behind each page is in the per-page views, with ready-to-run `query` calls in `evidence`. Never changes anything.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Work Order ID."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get a Work Order",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "work_order_create",
+      "description": "Create a single- or multi-URL Work Order. Enforces active route freezes (unless forceOverrideFreeze: true) and emits Anti-Doorway warnings for local_suburb orders without local_proof_items.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteUid": {
+            "description": "Site UID.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Site slug.",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "page_refresh",
+              "local_suburb",
+              "local_service",
+              "consolidation_redirect",
+              "technical_repair",
+              "app_landing",
+              "new_content"
+            ],
+            "description": "Work Order category."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Clear imperative title."
+          },
+          "playbookSlug": {
+            "description": "Optional explicit playbook slug.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "targetUrls": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "One or more target URLs or paths."
+          },
+          "redirectRules": {
+            "description": "Optional 301 redirect rules for consolidation_redirect.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "type": "integer",
+                  "minimum": 301,
+                  "maximum": 308
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          },
+          "briefMd": {
+            "description": "Optional custom brief markdown.",
+            "type": "string",
+            "maxLength": 32768
+          },
+          "acceptanceChecks": {
+            "description": "Explicit acceptance criteria.",
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "priorityScore": {
+            "description": "Priority score.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "locality": {
+            "description": "Target locality for Anti-Doorway local_suburb checks.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "forceOverrideFreeze": {
+            "description": "Explicitly override an active release read-back freeze.",
+            "type": "boolean"
+          },
+          "status": {
+            "description": "Initial status (default ready unless held by freeze).",
+            "type": "string",
+            "enum": [
+              "draft",
+              "ready"
+            ]
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "targetUrls"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Create a Work Order",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "work_order_claim",
+      "description": "Claim a ready Work Order with a renewable lease bound to this token (default 4 hours), renew it, or release it back to ready. Only the token that holds the lease can renew, submit or release it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Work Order ID."
+          },
+          "action": {
+            "description": "Lease action (default claim).",
+            "type": "string",
+            "enum": [
+              "claim",
+              "renew",
+              "release"
+            ]
+          },
+          "leaseHours": {
+            "description": "Lease duration in hours (default 4).",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 24
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Claim, renew or release a Work Order",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "work_order_submit",
+      "description": "Submit the branch or commit for a Work Order you hold the lease on. Returns queued at once. The daemon derives the diff from the base commit recorded at claim time and your commit only; changes outside the site folder or to protected files (CI, package manager settings, site-facts.json) refuse the submission with the paths listed. Verification (Claim-Grounding Diff Audit, CI evidence for the commit or a sandboxed build when the owner turned it on, optional canary) runs as a job: follow it with `wait`, `workOrderId` and `sinceStatus: \"submitted\"`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Claimed Work Order ID."
+          },
+          "branchName": {
+            "description": "Git branch containing the implementation.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "commitSha": {
+            "description": "Git commit SHA to verify (preferred over branchName).",
+            "type": "string",
+            "maxLength": 64
+          },
+          "prUrl": {
+            "description": "Optional pull request URL.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "description": "Short plain summary of what changed and why, shown to the owner.",
+            "type": "string",
+            "maxLength": 4000
+          },
+          "canaryUrl": {
+            "description": "Optional deployed URL to run canary_verify against.",
+            "type": "string",
+            "format": "uri"
+          },
+          "skipCanary": {
+            "description": "Skip live canary check (default false when canaryUrl is provided).",
+            "type": "boolean"
+          },
+          "async": {
+            "description": "Return the queued verification at once (default true; outcome fields stay null until it has run); false waits for it.",
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Submit a Work Order for checks",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "canary_verify",
+      "description": "Run SSRF-guarded live HTTP 200, redirect hop, H1/nav/CTA, raw-HTML text, canonical, JSON-LD, dead asset, and robots.txt AI crawler checks, and schedule a free 72-hour GSC URL Inspection watchdog.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Live HTTPS URL to verify."
+          },
+          "siteUid": {
+            "description": "Optional site UID (enables 72h GSC URL Inspection scheduling).",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Optional site slug.",
+            "type": "string"
+          },
+          "workOrderId": {
+            "description": "Optional Work Order ID to attach canary result to.",
+            "type": "string"
+          },
+          "scheduleUrlInspection72h": {
+            "description": "Schedule automated 72h $0 GSC URL Inspection when site is known (default true).",
+            "type": "boolean"
+          },
+          "expectedH1": {
+            "description": "Optional expected H1 substring.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "expectedCanonical": {
+            "description": "Optional expected canonical URL.",
+            "type": "string",
+            "format": "uri"
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Check a live page",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "work_order_ask",
+      "description": "Ask the owner a question when blocked. Moves the Work Order to needs_input and puts the question in the Inbox. Follow it with `wait` and `workOrderId`; the answer is in `work_order_submission` events.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Work Order ID you hold the lease on."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "One clear question for the owner."
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id",
+          "question"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Ask the owner a question",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "work_order_attach_pr",
+      "description": "Record the pull request for a Work Order you hold the lease on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Work Order ID."
+          },
+          "prUrl": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri",
+            "description": "Pull request URL (https)."
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id",
+          "prUrl"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Attach a pull request to a Work Order",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "work_order_cancel",
+      "description": "Give up a Work Order you hold the lease on: it moves to cancelled, any queued verification is cancelled and the lease is released.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Work Order ID."
+          },
+          "reason": {
+            "description": "Why, in a sentence.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Cancel a Work Order you hold",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "work_order_submission",
+      "description": "Read the latest submission for a Work Order: base and head commits, changed files, out-of-scope paths, build evidence (CI, local or not checked), claim audit, canary, and the event log (questions, answers, PR, cancel).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Work Order ID."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Read a Work Order submission",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "facts_and_proof_save",
+      "description": "Save a verified fact (with optional AU ABN modulus-89 validation), a local proof item or a site decision. Agent tokens may save facts with sourceKind \"site_facts_file\" only, and cannot change a fact the owner confirmed or a register recorded; local proof, decisions, ABR lookups and site-facts.json syncs are owner actions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteUid": {
+            "description": "Site UID.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Site slug.",
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "local_proof",
+              "decision"
+            ],
+            "description": "Record kind to upsert."
+          },
+          "factKey": {
+            "description": "Fact key (required when mode=\"fact\", e.g. \"business_reg\", \"trade_licence\", \"phone_primary\").",
+            "type": "string",
+            "maxLength": 120
+          },
+          "value": {
+            "description": "Fact value (string, number, array, or object)."
+          },
+          "sourceKind": {
+            "description": "Provenance source for verified_fact.",
+            "type": "string",
+            "enum": [
+              "abr_lookup",
+              "licence_register",
+              "site_facts_file",
+              "owner_confirmed"
+            ]
+          },
+          "sourceRef": {
+            "description": "Optional provenance URL or reference.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiresAt": {
+            "description": "Optional expiry ISO date/timestamp.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "validateAbn": {
+            "description": "Validate Australian ABN modulus-89 checksum when saving business_reg/abn.",
+            "type": "boolean"
+          },
+          "lookupAbr": {
+            "description": "Query ABR Lookup API using stored BYO GUID when saving ABN.",
+            "type": "boolean"
+          },
+          "syncSiteFactsFile": {
+            "description": "Sync updated verified_facts to repo site-facts.json after saving.",
+            "type": "boolean"
+          },
+          "locality": {
+            "description": "Locality/suburb (required when mode=\"local_proof\").",
+            "type": "string",
+            "maxLength": 120
+          },
+          "postcode": {
+            "description": "Postcode.",
+            "type": "string",
+            "maxLength": 20
+          },
+          "serviceSlug": {
+            "description": "Service slug.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "jobDate": {
+            "description": "Job date YYYY-MM-DD (required when mode=\"local_proof\").",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "proofSource": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "generic_csv",
+              "servicem8_csv",
+              "tradify_csv",
+              "simpro_csv",
+              "gbp_review"
+            ]
+          },
+          "summary": {
+            "description": "Anonymised job summary (required when mode=\"local_proof\").",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "assetPath": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewExcerpt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category": {
+            "description": "Decision category (required when mode=\"decision\").",
+            "type": "string",
+            "maxLength": 80
+          },
+          "title": {
+            "description": "Decision title (required when mode=\"decision\").",
+            "type": "string",
+            "maxLength": 200
+          },
+          "rationale": {
+            "description": "Decision rationale (required when mode=\"decision\").",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "decisionStatus": {
+            "type": "string",
+            "enum": [
+              "active",
+              "superseded",
+              "rejected"
+            ]
+          },
+          "idempotencyKey": {
+            "description": "Optional 24-hour idempotency key.",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Save verified facts, local proof or decisions",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

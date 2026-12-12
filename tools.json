@@ -223,8 +223,198 @@
       }
     },
     {
+      "name": "next_best_action",
+      "description": "Rank one to five sites by evidence, confidence and current holds. Return the top decision, why it won, how to verify it and one follow-up read. A small loss can mean wait. Saved data only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+            }
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Choose the next investigation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "opportunity_watch",
+      "description": "Recheck an exact page even outside the five largest losses, or pick a site priority. Optionally compare the latest final day with after. Return repeatable arguments. On demand only, no subscription or refresh.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "format": "starts_with",
+            "pattern": "^\\/.*",
+            "description": "Exact site path, e.g. /services, without a query or fragment."
+          },
+          "after": {
+            "description": "Previous final day in YYYY-MM-DD format.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Recheck a page or site",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "impact_forecast",
+      "description": "Estimate extra clicks at positions 10, 8 and 5 from saved opportunities. Explain measured rates, assumptions, exclusions and overlapping queries. Scenarios only. No spend or refresh.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "paths": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "format": "starts_with",
+              "pattern": "^\\/.*",
+              "description": "Exact site path, e.g. /services, without a query or fragment."
+            }
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Model potential search clicks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "explain_change",
+      "description": "Explain a saved search comparison for a property or an exact path among its five leading page losses. Separate dated observations from possible causes, timing and checks. No live requests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days per comparison period. Defaults to 28.",
+            "type": "number",
+            "enum": [
+              7,
+              14,
+              28,
+              90
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "format": "starts_with",
+            "pattern": "^\\/.*",
+            "description": "Exact site path, e.g. /services, without a query or fragment."
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Explain a search change",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "client_brief",
+      "description": "Draft an unsent client update from saved search data and a matching organic traffic window. Include dates, coverage gaps and next checks. No export, delivery or publishing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days per comparison period. Defaults to 28.",
+            "type": "number",
+            "enum": [
+              7,
+              14,
+              28,
+              90
+            ]
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Draft a client update",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "weekly_review",
-      "description": "Choose one next investigation across one to five sites. Compare seven final days with the preceding week, check worldwide page evidence and freezes, and return a proposed draft when supported. Uses stored data. No jobs, edits, orders or spend.",
+      "description": "Choose one next investigation across one to five sites. Compare seven final days with the preceding week, check the same page over 28 days, respect freezes and open work, and return a proposed draft only for a qualifying loss. Uses stored data. No jobs, edits, orders or spend.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1192,11 +1382,6 @@
             "description": "Exact page comparison from weekly_review. Checked against stored evidence before creation.",
             "type": "object",
             "properties": {
-              "path": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 2048
-              },
               "preStart": {
                 "type": "string",
                 "format": "date",
@@ -1226,16 +1411,65 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 9007199254740991
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "supporting28Days": {
+                "type": "object",
+                "properties": {
+                  "preStart": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "preEnd": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "postStart": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "postEnd": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "preClicks": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "postClicks": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "preStart",
+                  "preEnd",
+                  "postStart",
+                  "postEnd",
+                  "preClicks",
+                  "postClicks"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
-              "path",
               "preStart",
               "preEnd",
               "postStart",
               "postEnd",
               "preClicks",
-              "postClicks"
+              "postClicks",
+              "path"
             ],
             "additionalProperties": false
           },

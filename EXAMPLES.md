@@ -24,7 +24,49 @@ For a longer comparison across two named sites, use the same length for both. Ch
 { "name": "portfolio_brief", "arguments": { "sites": ["example.com", "second.example"], "days": 28 } }
 ```
 
+## Where should I spend my next hour?
+
+```json
+{"name": "next_best_action", "arguments": {"sites": ["example.com", "second.example"]}}
+```
+
+Rank up to five sites. The first result includes the figures, a reason, a next check and a way to verify it. Check the alternatives to see why another site can wait.
+
+## Has this page earned another look?
+
+```json
+{"name": "opportunity_watch", "arguments": {"site": "example.com", "path": "/services", "after": "2026-12-03"}}
+```
+
+Use the previous final day as `after`. Repeat the returned `recheck` arguments to keep following the same path, even outside the five largest losses. `newData` describes date coverage. It is unknown without both dates. This call starts no background job.
+
+## What could explain this change?
+
+```json
+{"name": "explain_change", "arguments": {"site": "example.com", "days": 7, "path": "/services"}}
+```
+
+Separate the observed change from possible explanations. Compare the whole property by omitting `path`. Page explanations cover the five leading losses. For another exact page, use `opportunity_watch`.
+
+## What could we gain?
+
+```json
+{"name": "impact_forecast", "arguments": {"site": "example.com", "paths": ["/services"]}}
+```
+
+Estimate extra clicks at positions 10, 8 and 5. Check which rates are measured and which are assumptions. Frozen pages and overlapping queries are excluded from the combined estimate. Rankings and clicks are uncertain.
+
+## How should I explain this to a client?
+
+```json
+{"name": "client_brief", "arguments": {"site": "example.com", "days": 28}}
+```
+
+Read a draft with dated results, coverage gaps and next checks. Check the organic traffic window against the search window. The draft stays in this conversation until you choose to share it.
+
 ## Choose one investigation
+
+A weekly drop must be at least 15% and five clicks to qualify on its own. A drop of three or four clicks at that rate qualifies only when the same page also lost at least 15% and ten clicks over 28 days. For example, a fall from one click to zero stays on watch. These thresholds help prioritise checks. They cannot establish statistical significance or the cause of a change.
 
 ```json
 { "name": "weekly_review", "arguments": { "sites": ["example.com", "second.example"] } }

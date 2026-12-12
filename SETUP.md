@@ -83,3 +83,7 @@ Use your own domain. Look for **Read verified** and the successful call under **
 | Site missing or figures unavailable | Confirm the workspace and property selection in the app. Check the dates and collection status before treating a missing figure as zero. |
 
 For more help, see the [connection guide](https://slyfar.com/search-console-mcp/#connect). When reporting a problem, remove tokens, account details, client names and site data.
+
+## Try a decision
+
+Once `sites_find` returns your site, try [one priority](EXAMPLES.md#where-should-i-spend-my-next-hour). Check the through date and ask why Slyfar recommends investigating or waiting. Copy the `opportunity_watch` arguments to repeat the same page check later. Both reads work with a read-only agent profile.

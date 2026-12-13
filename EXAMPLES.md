@@ -106,6 +106,28 @@ Check `sourceMatches` before reopening a comparison. The optional owner summary 
 
 This scans 28 days for a change between complete weeks. Check `sustainedToEnd` and the exact dates. For a page, keep the returned `followUp` arguments including `matchMetric` and add its `rowRef`. Page readings are worldwide. Compare `sampledPages` only on the listed weekday pairs, never as weekly totals. A nearby release is a lead to check, never proof of cause.
 
+## Check a page move
+
+Choose a profile with agent access to this site. Use exact public paths and keep trailing slashes. Leave out query strings and fragments. This example follows an old page and its intended destination on the same site.
+
+```json
+{"name":"page_intelligence","arguments":{"site":"example.com","path":"/repairs/","days":28,"endDate":"2026-12-08"}}
+```
+
+```json
+{"name":"page_intelligence","arguments":{"site":"example.com","path":"/services/repairs/","days":28,"endDate":"2026-12-08"}}
+```
+
+The response compares the selected days with the preceding period. It also identifies the latest stored HTTP checks, which may be newer than the end date. Use the returned `nextOffset` as `offset` to read earlier days in groups of 14. Keep the path, length and dates unchanged.
+
+```json
+{"name":"page_intelligence","arguments":{"site":"example.com","path":"/repairs/","days":28,"endDate":"2026-12-08","offset":14}}
+```
+
+Look for a direct permanent redirect and a healthy destination. Only the owner can confirm a move. Compare the old and new paths independently at 7, 14 and 28 days, excluding the day of the move. A working redirect cannot confirm Google's selected canonical. Ask for URL Inspection evidence if it matters.
+
+Search Console uses exact URLs, worldwide web results and Pacific dates. Keep organic landing visits and clicks separate. A missing row stays unknown. A saved answer can identify this page only if it contains a usable link. Goal summaries are limited to those the owner chose to share. No daily goal entries, access keys or customer records are included.
+
 ## Check a recovery
 
 When a [portfolio priority](EXAMPLES.md#check-all-tracked-sites) points to a loss, check its dates and metric. This example looks for a decline in impressions. Read the missing evidence alongside the observations. A release on a nearby date is only a clue.
@@ -120,10 +142,16 @@ Use the `recoveryCheck` arguments from that result in place of these sample date
 {"name":"recovery_status","arguments":{"site":"example.com","metric":"impressions","date":"2026-11-27","through":"2026-12-10"}}
 ```
 
-Read the tracked release and its checkpoints. To choose another release, repeat the call with a listed `releaseId`. Incomplete periods and overlapping changes limit what you can conclude.
+Choose the tracked release explicitly. Compare the 7, 14 and 28-day checkpoints and check which other releases affected the same pages.
 
 ```json
-{"name":"release_impact","arguments":{"site":"example.com"}}
+{"name":"release_impact","arguments":{"site":"example.com","selection":"tracked"}}
+```
+
+The newest release can be a different one. Use `latest` to select it or pass a specific `releaseId` without a selection. A site-wide change can affect any page. Keep unknown scope and incomplete periods visible, and avoid crediting a release on timing alone.
+
+```json
+{"name":"release_impact","arguments":{"site":"example.com","selection":"latest"}}
 ```
 
 ## Follow a decline

@@ -317,6 +317,163 @@
       }
     },
     {
+      "name": "diagnose_drop",
+      "description": "Inspect a sustained decline across matched search positions, rivals, visits, technical checks, dated changes and comparable AI answers. Ranks leads and lists missing evidence. Timing alone cannot prove a cause.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "date": {
+            "description": "First day of a detected decline. Omit to find the strongest loss in 90 days.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "through": {
+            "description": "Last complete day to check. Defaults to the reporting cut-off.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "impressions",
+              "clicks",
+              "sessions",
+              "aiSessions"
+            ]
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Inspect evidence for a decline",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recovery_status",
+      "description": "Compare the original week, lowest complete week and latest readings after a decline. Includes the share of lost traffic regained, dated evidence and checks for sustained recovery. Uses saved data only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "date": {
+            "description": "First day of a detected decline. Omit to find the strongest loss in 90 days.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "through": {
+            "description": "Last complete day to check. Defaults to the reporting cut-off.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "impressions",
+              "clicks",
+              "sessions",
+              "aiSessions"
+            ]
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Measure recovery after a decline",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "release_impact",
+      "description": "Check the 7, 14 and 28-day results for a logged release. Lists other releases in each window by count, missing days, timing and any signed verdict. Defaults to a tracked release or the latest entry. Never signs a verdict.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "releaseId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Review a release and its checkpoints",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "portfolio_priorities",
+      "description": "Rank one next check per tracked site. See urgent issues, due investigations, sustained changes and release holds with a follow-up read for each site. No edits or spend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+            },
+            "description": "One to five tracked sites, by exact slug, domain or ID."
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Rank the next check for each site",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "change_points",
       "description": "Locate sustained changes in Google clicks, impressions, organic sessions and AI visits. Get the exact seven-day comparisons, nearby site events and numbered page evidence for the leading change. Timing is not proof of cause. Local data only.",
       "inputSchema": {

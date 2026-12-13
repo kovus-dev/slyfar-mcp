@@ -68,6 +68,32 @@ Check `sourceMatches` before reopening a comparison. The optional owner summary 
 
 This scans 28 days for a change between complete weeks. Check `sustainedToEnd` and the exact dates. For a page, keep the returned `followUp` arguments including `matchMetric` and add its `rowRef`. Page readings are worldwide. Compare `sampledPages` only on the listed weekday pairs, never as weekly totals. A nearby release is a lead to check, never proof of cause.
 
+## Check a recovery
+
+Start with one next check per tracked site. Replace the example domains with exact site names. Respect any active hold.
+
+```json
+{"name":"portfolio_priorities","arguments":{"sites":["example.com","example.org"]}}
+```
+
+Look for a decline in impressions. Read the missing evidence alongside the observations. A release on a nearby date is only a clue.
+
+```json
+{"name":"diagnose_drop","arguments":{"site":"example.com","metric":"impressions"}}
+```
+
+Use the `recoveryCheck` arguments from that result in place of these sample dates. Compare the original, lowest and latest complete weeks. A rise in one week cannot confirm sustained recovery. Do not add page and query gains together.
+
+```json
+{"name":"recovery_status","arguments":{"site":"example.com","metric":"impressions","date":"2026-11-27","through":"2026-12-10"}}
+```
+
+Read the tracked release and its checkpoints. To choose another release, repeat the call with a listed `releaseId`. Incomplete periods and overlapping changes limit what you can conclude.
+
+```json
+{"name":"release_impact","arguments":{"site":"example.com"}}
+```
+
 ## Follow a decline
 
 Replace the site and dates. Keep the same end dates when you move from search results to traffic, ranking checks, watched pages or AI answers.

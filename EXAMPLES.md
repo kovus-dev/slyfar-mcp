@@ -2,6 +2,44 @@
 
 These examples show the `params` for MCP `tools/call` requests. A connected coding agent can make each call for you. Substitute your tracked domain for `example.com`. All calls below read the local workspace.
 
+## Check all tracked sites
+
+Start here when asked to check Slyfar.
+
+```json
+{ "name": "portfolio_priorities", "arguments": {} }
+```
+
+Read the headline and the first item's reason, next check and verification step. Check coverage, open Work Orders and release freezes. For `quiet`, report when to check again. For `incomplete`, say which evidence is missing. For `empty`, confirm the workspace has tracked sites.
+
+The server ranks all tracked sites before showing up to five results. Pass `nextOffset` as `offset` to continue. Set `limit` from 1 to 5. To narrow the scope, supply `sites` with exact selectors or set `repository` to the absolute folder of the linked project. Keep the same scope when paging.
+
+## Pick up a previous session
+
+Use a profile trusted for this site in **Site history › Agent context › Agent access**.
+
+```json
+{ "name": "site_context", "arguments": { "site": "example.com" } }
+```
+
+Check the owner's goal, decisions, priority pages, release evidence and recent handovers. Verify quoted claims and previous agents' observations independently. A matching change in Git and on the live page is a clue about timing. Only the owner can confirm deployment.
+
+For a proposed fix, pass its suggestion key as `draftKey` in the same call. For a failing page check, use a key such as `probe:/services`. Review the affected pages and how to verify the change. A preview never creates a Work Order. Respect any block and wait for approval before asking a writer to create one.
+
+## Check business results
+
+In **Today → Business results**, the owner can share a goal with trusted agents. Use a profile the owner has enabled for the site.
+
+```json
+{ "name": "site_context", "arguments": { "site": "example.com", "section": "outcomes" } }
+```
+
+Compare the last 28 completed days with the preceding 28. Read the date range, scope and `measuredDays` on both sides. A measured zero counts. Leave missing days unknown. Ask for the other pages of this section if the response continues.
+
+For example, a plumber might share jobs won on `/hot-water/`. Check the exact path and channel. Compare conversion rates only when both periods have a matched denominator. A raw event can fire several times in one visit. Keep visits with a key event separate from owner-confirmed sales.
+
+An empty list gives you no evidence about sales. Owners choose separately what enters client reports. The server keeps daily entries, Analytics property IDs and goal event names out of this section.
+
 ## Find a site
 
 ```json
@@ -36,7 +74,7 @@ Choose one to five tracked sites. Check the two weekly date ranges, look for inc
 { "name": "site_learning", "arguments": { "site": "example.com" } }
 ```
 
-Use the numbered rows in Watchlist and the release numbers in Experiments to identify the evidence. Private notes and watch values stay in the desktop app. Use the next experiment offset to continue. A completed checkpoint cannot establish cause.
+Use the numbered rows in Watchlist and the release numbers in Experiments to identify the evidence. This call omits private notes and watch values. A trusted profile can read shared watches with `site_context`. Use the next experiment offset to continue. A completed checkpoint cannot establish cause.
 
 ```json
 { "name": "rival_monitor", "arguments": { "site": "example.com" } }
@@ -70,13 +108,7 @@ This scans 28 days for a change between complete weeks. Check `sustainedToEnd` a
 
 ## Check a recovery
 
-Start with one next check per tracked site. Replace the example domains with exact site names. Respect any active hold.
-
-```json
-{"name":"portfolio_priorities","arguments":{"sites":["example.com","example.org"]}}
-```
-
-Look for a decline in impressions. Read the missing evidence alongside the observations. A release on a nearby date is only a clue.
+When a [portfolio priority](EXAMPLES.md#check-all-tracked-sites) points to a loss, check its dates and metric. This example looks for a decline in impressions. Read the missing evidence alongside the observations. A release on a nearby date is only a clue.
 
 ```json
 {"name":"diagnose_drop","arguments":{"site":"example.com","metric":"impressions"}}
@@ -124,7 +156,7 @@ Ask the `follow-through` prompt for one proposal, the evidence that could dispro
 {"name": "next_best_action", "arguments": {"sites": ["example.com", "second.example"]}}
 ```
 
-Rank up to five sites. The first result includes the figures, a reason, a next check and a way to verify it. Check the alternatives to see why another site can wait.
+This uses the same ranking as `portfolio_priorities` for the selected sites. Check the first priority, the evidence and why another site can wait.
 
 ## Has this page earned another look?
 

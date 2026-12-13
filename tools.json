@@ -443,11 +443,12 @@
     },
     {
       "name": "portfolio_priorities",
-      "description": "Rank one next check per tracked site. See urgent issues, due investigations, sustained changes and release holds with a follow-up read for each site. No edits or spend.",
+      "description": "Start here for “check Slyfar”. With no arguments, rank all tracked sites by urgency, evidence and business priorities before paging. Read the next check, reasons, holds and next review date. Saved data only.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "sites": {
+            "description": "One to five exact sites. Omit both filters to rank all tracked sites.",
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -456,18 +457,166 @@
               "minLength": 1,
               "maxLength": 320,
               "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
-            },
-            "description": "One to five tracked sites, by exact slug, domain or ID."
+            }
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Absolute project folder. Requires owner opt-in for the matched site and profile."
+          },
+          "offset": {
+            "description": "Use nextOffset from the previous page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
           }
         },
-        "required": [
-          "sites"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
       },
       "annotations": {
         "title": "Rank the next check for each site",
         "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "site_context",
+      "description": "Read the owner’s site goal, priority pages, decisions, watches, shared business outcomes, release evidence and unverified handovers. Use a section for detail. Pass a draftKey from probes or suggestions separately for an unsent Work Order preview. Requires site trust.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Absolute project folder. Requires owner opt-in for the matched site and profile."
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "overview",
+              "pages",
+              "watches",
+              "decisions",
+              "handovers",
+              "releases",
+              "probes",
+              "suggestions",
+              "links",
+              "requests",
+              "deployments",
+              "samples",
+              "inspections",
+              "loss",
+              "outcomes"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "draftKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2060
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read trusted site context",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "save_handover",
+      "description": "Append an attributed, unverified handover for the next agent. Use the same clientKey when retrying. Evidence should be references, never secrets or private customer details. Requires site trust and read and write grants. Owner decisions stay unchanged.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "checked": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "conclusion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "evidence": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          },
+          "reviewOn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clientKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "site",
+          "checked",
+          "conclusion",
+          "next",
+          "evidence",
+          "reviewOn",
+          "clientKey"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Save an agent handover",
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false
@@ -782,11 +931,12 @@
     },
     {
       "name": "next_best_action",
-      "description": "Rank one to five sites by evidence, confidence and current holds. Return the top decision, why it won, how to verify it and one follow-up read. A small loss can mean wait. Saved data only.",
+      "description": "Explain the first portfolio priority for all or selected sites. Return the top decision, why it won, how to verify it and one follow-up read. A small loss can mean wait. Saved data only.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "sites": {
+            "description": "One to five exact sites. Omit both filters to rank all tracked sites.",
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -796,12 +946,16 @@
               "maxLength": 320,
               "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
             }
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Absolute project folder. Requires owner opt-in for the matched site and profile."
           }
         },
-        "required": [
-          "sites"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
       },
       "annotations": {
         "title": "Choose the next investigation",
@@ -972,11 +1126,12 @@
     },
     {
       "name": "weekly_review",
-      "description": "Choose one next investigation across one to five sites. Compare seven final days with the preceding week, check the same page over 28 days, respect freezes and open work, and return a proposed draft only for a qualifying loss. Uses stored data. No jobs, edits, orders or spend.",
+      "description": "Show the top portfolio priority and compare up to five selected or highest-ranked sites. Compare seven final days with the preceding week, check the same page over 28 days, respect freezes and open work, and return a proposed draft only for a qualifying loss. Uses stored data. No jobs, edits, orders or spend.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "sites": {
+            "description": "One to five exact sites. Omit both filters to rank all tracked sites.",
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -985,14 +1140,17 @@
               "minLength": 1,
               "maxLength": 320,
               "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
-            },
-            "description": "Exact site slugs, domains or IDs to compare."
+            }
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Absolute project folder. Requires owner opt-in for the matched site and profile."
           }
         },
-        "required": [
-          "sites"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
       },
       "annotations": {
         "title": "Prioritise saved weekly evidence",
@@ -1935,6 +2093,25 @@
                 "to"
               ]
             }
+          },
+          "prioritySource": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2060
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "key",
+              "digest"
+            ],
+            "additionalProperties": false
           },
           "investigation": {
             "description": "Exact page comparison from weekly_review. Checked against stored evidence before creation.",

@@ -1,4 +1,4 @@
-# Slyfar 1.10.0 · 49 MCP tools
+# Slyfar 1.11.0 · 51 MCP tools
 
 The [full catalogue](tools.json) contains the names, descriptions, JSON input schemas and annotations returned by MCP `tools/list`. Search it for a tool name to see the accepted arguments. The table lists fields marked as required by each schema. Some actions also need a site, job or other identifier at runtime.
 
@@ -18,19 +18,20 @@ The [full catalogue](tools.json) contains the names, descriptions, JSON input sc
 | `diagnose_drop` | Inspect evidence for a decline | `site` |
 | `recovery_status` | Measure recovery after a decline | `site` |
 | `release_impact` | Review a release and its checkpoints | `site` |
-| `portfolio_priorities` | Rank the next check for each site | `sites` |
+| `portfolio_priorities` | Rank the next check for each site | See schema |
+| `site_context` | Read trusted site context | See schema |
 | `change_points` | Locate sustained changes in traffic | `site` |
 | `investigation_memory` | Revisit saved investigation decisions | `site` |
 | `investigate_period` | Investigate two selected periods | `site` |
 | `fix_history` | Review verified and outstanding fixes | `site` |
 | `answer_trends` | Compare mentions, citations and recommendations | `site` |
 | `site_history` | Compare site history by date | `site` |
-| `next_best_action` | Choose the next investigation | `sites` |
+| `next_best_action` | Choose the next investigation | See schema |
 | `opportunity_watch` | Recheck a page or site | `site` |
 | `impact_forecast` | Model potential search clicks | `site` |
 | `explain_change` | Explain a search change | `site` |
 | `client_brief` | Draft a client update | `site` |
-| `weekly_review` | Prioritise saved weekly evidence | `sites` |
+| `weekly_review` | Prioritise saved weekly evidence | See schema |
 | `competitor_history` | Compare competitor pages and rankings | `site` |
 | `citation_history` | Compare saved AI citations | `site` |
 | `verification_trail` | Trace a fix through deployment and review | `site` |
@@ -56,6 +57,7 @@ Both tools default to `dryRun: true`. Review the estimate and remaining budget b
 
 | Tool | Purpose | Required fields |
 | --- | --- | --- |
+| `save_handover` | Save an agent handover | `site`, `checked`, `conclusion`, `next`, `evidence`, `reviewOn`, `clientKey` |
 | `snapshot_run` | Run a free data snapshot | See schema |
 | `release_manage` | Log releases, freezes and verdicts | `action` |
 | `report_export` | Export a client report | See schema |

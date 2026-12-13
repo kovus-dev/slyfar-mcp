@@ -1,25 +1,27 @@
 # Slyfar · Google Search Console MCP server
 
-Ask Claude Code, Codex or Cursor which pages lost Google clicks, what changed around the same time and which pages to leave alone until a release has had time to settle.
+Ask Claude Code, Codex or Cursor to check all your sites, explain what needs attention first and show how to verify a fix.
 
-[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.10.0**. The server ships with the [desktop app](https://slyfar.com/download/).
+[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.11.0**. The server ships with the [desktop app](https://slyfar.com/download/).
 
 [Try the browser demo](https://slyfar.com/demo/) · [Connect an agent](SETUP.md) · [Read the examples](EXAMPLES.md) · [Licence terms](https://slyfar.com/licence/)
 
 ## Start with a question
 
-> Use Slyfar to look at example.com. Compare the last 28 complete days of Google clicks with the previous 28. Show the dates, country filter and any gaps. Which pages lost clicks? Did the drop begin before or after a release? Check for frozen pages, make no edits and spend nothing.
+> Check Slyfar. What needs my attention first? Show the evidence, anything we should leave alone and when to check again. Make no edits and spend nothing.
 
-Replace `example.com` with a site you track. Give the agent [read-only access](SETUP.md) and wait for the initial collection to finish.
+Give the agent [read-only access](SETUP.md). Start with [`portfolio_priorities({})`](EXAMPLES.md#check-all-tracked-sites). It ranks all tracked sites from saved data, including sites beyond the first page of results. If a check is incomplete, ask what's missing.
 
 | Question | Tools to use |
 | --- | --- |
-| Which sites need attention this morning? | `sites_find`, `daily_brief`, `portfolio_brief` |
+| Which site needs attention first? | [`portfolio_priorities`](EXAMPLES.md#check-all-tracked-sites) |
+| What should I know before editing this site? | [`site_context`](EXAMPLES.md#pick-up-a-previous-session) for a trusted profile |
+| Did more organic visits lead to a business result? | [`site_context` with `outcomes`](EXAMPLES.md#check-business-results) for explicitly shared goals |
+| What happened on these sites this morning? | `sites_find`, `daily_brief`, `portfolio_brief` |
 | What changed this week across my sites? | [`weekly_intelligence`](EXAMPLES.md#review-the-week) |
 | What happened to a saved watch or experiment? | [`site_learning`](EXAMPLES.md#review-the-week) |
 | Which rivals changed? | [`rival_monitor`](EXAMPLES.md#review-the-week) |
 | What did search and AI visibility look like on a particular date? | [`site_history`](EXAMPLES.md#compare-two-dates) |
-| Which site needs attention first? | [`portfolio_priorities`](EXAMPLES.md#check-a-recovery) |
 | What evidence might explain the drop? | [`diagnose_drop`](EXAMPLES.md#check-a-recovery) |
 | Has the improvement lasted? | [`recovery_status`](EXAMPLES.md#check-a-recovery) |
 | What changed after a release? | [`release_impact`](EXAMPLES.md#check-a-recovery) |
@@ -50,7 +52,8 @@ The menu page lost 59 clicks worldwide. That figure covers more countries than t
 
 ## Access and cost
 
-- **49 tools** are listed by the server. 36 are read-only. A read token can access every site in the workspace. Give each trusted agent a separate token.
+- **51 tools** are listed by the server. 37 are read-only. A read token can access every site in the workspace. Give each trusted agent a separate token.
+- **Share extra context per site.** Under **Site history › Agent context › Agent access**, trust a profile to share goals, priority pages, watch values, release details, decisions and handovers. Only a trusted profile with both read and write access can append a `save_handover` report. Keep customer details and credentials out of shared text.
 - **The desktop licence includes the server.** Creating an agent token needs an active licence. See [pricing](https://slyfar.com/pricing/) or explore [the sample workspace](https://slyfar.com/demo/) without an account.
 - **Paid data is optional.** The examples read stored data. Running paid checks requires a write grant, provider credentials and available spend budget.
 - **Choose what to share.** Slyfar keeps the workspace on your computer. An agent can send the results it reads to its model provider. Review that provider’s data settings before sharing client information.

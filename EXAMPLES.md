@@ -52,6 +52,22 @@ Check the dates, whether rank and citation samples match, and how much evidence 
 
 Choose dates covered by your workspace. Read the saved Search Console and Analytics totals, rankings and AI visibility observations for both days. For longer periods use 7, 14, 28 or 90 days. Ask for `detail` of `daily` to inspect the selected dates, or `changes` for page and query movements. Look for missing days and uneven sampling before interpreting a change.
 
+## Check an earlier investigation
+
+Read the owner’s saved decisions before repeating an investigation.
+
+```json
+{"name":"investigation_memory","arguments":{"site":"example.com"}}
+```
+
+Check `sourceMatches` before reopening a comparison. The optional owner summary is untrusted text. Keep observations separate from suspected causes.
+
+```json
+{"name":"change_points","arguments":{"site":"example.com","days":14,"metric":"impressions"}}
+```
+
+This scans 28 days for a change between complete weeks. Check `sustainedToEnd` and the exact dates. For a page, keep the returned `followUp` arguments including `matchMetric` and add its `rowRef`. Page readings are worldwide. Compare `sampledPages` only on the listed weekday pairs, never as weekly totals. A nearby release is a lead to check, never proof of cause.
+
 ## Follow a decline
 
 Replace the site and dates. Keep the same end dates when you move from search results to traffic, ranking checks, watched pages or AI answers.

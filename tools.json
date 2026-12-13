@@ -317,6 +317,99 @@
       }
     },
     {
+      "name": "change_points",
+      "description": "Locate sustained changes in Google clicks, impressions, organic sessions and AI visits. Get the exact seven-day comparisons, nearby site events and numbered page evidence for the leading change. Timing is not proof of cause. Local data only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "days": {
+            "description": "Days per window. Defaults to 14, scanning 28 days in total.",
+            "type": "number",
+            "enum": [
+              7,
+              14,
+              28,
+              90
+            ]
+          },
+          "endDate": {
+            "description": "Last date to include, YYYY-MM-DD.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "compareEndDate": {
+            "description": "Last date of an earlier, non-overlapping comparison period.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "impressions",
+              "clicks",
+              "sessions",
+              "aiSessions"
+            ]
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Locate sustained changes in traffic",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "investigation_memory",
+      "description": "Read an owner’s dated investigation decisions, review dates, captured measurements and explicitly shared summaries. Private notes and titles are excluded. Read five at a time or request one by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Revisit saved investigation decisions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "investigate_period",
       "description": "Follow a change across two exact windows. Read numbered search rows, paired queries and pages, reconciled GA4 splits, matched ranks, competitor pages or saved watches. No collection or spend.",
       "inputSchema": {
@@ -358,6 +451,14 @@
               "traffic",
               "rivals",
               "watches"
+            ]
+          },
+          "matchMetric": {
+            "description": "For a seven-day search change, select pages moving with this metric. Keep it when reusing a matched page reference.",
+            "type": "string",
+            "enum": [
+              "clicks",
+              "impressions"
             ]
           },
           "rowRef": {

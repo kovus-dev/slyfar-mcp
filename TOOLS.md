@@ -1,4 +1,4 @@
-# Slyfar 1.12.0 · 52 MCP tools
+# Slyfar 1.12.1 · 52 MCP tools
 
 The [full catalogue](tools.json) contains the names, descriptions, JSON input schemas and annotations returned by MCP `tools/list`. Search it for a tool name to see the accepted arguments. The table lists fields marked as required by each schema. Some actions also need a site, job or other identifier at runtime.
 

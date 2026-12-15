@@ -462,6 +462,62 @@
       }
     },
     {
+      "name": "indexing_review",
+      "description": "Review saved indexing evidence for one trusted site. Page with offset and limit (1 to 10, default 10), or pass an exact absolute url and optional asOf for dated readings. With url and no asOf, plan:true previews a fix or an inspection. No network requests, edits or dispatch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "url": {
+            "description": "Exact absolute HTTP(S) URL to inspect. Never trimmed. Omit to list saved rows.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "asOf": {
+            "description": "ISO timestamp with offset for URL detail. Only valid with url.",
+            "type": "string",
+            "maxLength": 64,
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "plan": {
+            "description": "Preview a plan for the latest evidence on this URL. Present it for approval before a separate work_order_create call.",
+            "type": "boolean"
+          },
+          "offset": {
+            "description": "Use nextOffset from the previous list page. List mode only.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "description": "Rows per list page, 1 to 10 (default 10). List mode only.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Review saved indexing evidence",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "release_impact",
       "description": "Check the 7, 14 and 28-day results for a logged release. Separates changes affecting the same pages from other releases. Defaults to a tracked release or the latest entry. Choose selection or releaseId, never both. Never signs a verdict.",
       "inputSchema": {
@@ -1039,8 +1095,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 2048,
-            "format": "starts_with",
-            "pattern": "^\\/.*",
+            "pattern": "^\\/",
             "description": "Exact site path, e.g. /services, without a query or fragment."
           },
           "after": {
@@ -1083,8 +1138,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 2048,
-              "format": "starts_with",
-              "pattern": "^\\/.*",
+              "pattern": "^\\/",
               "description": "Exact site path, e.g. /services, without a query or fragment."
             }
           }
@@ -1128,8 +1182,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 2048,
-            "format": "starts_with",
-            "pattern": "^\\/.*",
+            "pattern": "^\\/",
             "description": "Exact site path, e.g. /services, without a query or fragment."
           }
         },
@@ -1284,7 +1337,7 @@
     },
     {
       "name": "verification_trail",
-      "description": "Trace Work Orders from the original search evidence through submission, merge, confirmed deployment, live checks and the owner’s verdict. Show missing evidence. Reads records only and cannot confirm deployment or sign off a verdict.",
+      "description": "Trace Work Orders from the original search evidence through submission, merge, confirmed deployment, live checks and the owner’s verdict. For a trusted profile, compare an indexing repair with later live checks and Google crawls. Reads saved evidence only and cannot schedule checks, confirm deployment or sign off a verdict.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2167,6 +2220,20 @@
             },
             "required": [
               "key",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "indexingSource": {
+            "description": "Only for an approved indexing_review draft. Pass all draft fields unchanged.",
+            "type": "object",
+            "properties": {
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
               "digest"
             ],
             "additionalProperties": false

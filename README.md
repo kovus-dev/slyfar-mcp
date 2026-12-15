@@ -2,7 +2,7 @@
 
 Ask Claude Code, Codex or Cursor to check all your sites, explain what needs attention first and show how to verify a fix.
 
-[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.12.1**. The server ships with the [desktop app](https://slyfar.com/download/).
+[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.14.0**. The server ships with the [desktop app](https://slyfar.com/download/).
 
 [Try the browser demo](https://slyfar.com/demo/) · [Connect an agent](SETUP.md) · [Read the examples](EXAMPLES.md) · [Licence terms](https://slyfar.com/licence/)
 
@@ -23,6 +23,7 @@ Give the agent [read-only access](SETUP.md). Start with [`portfolio_priorities({
 | Which rivals changed? | [`rival_monitor`](EXAMPLES.md#review-the-week) |
 | What did search and AI visibility look like on a particular date? | [`site_history`](EXAMPLES.md#compare-two-dates) |
 | What changed on one page, and is a deliberate redirect still working? | [`page_intelligence`](EXAMPLES.md#check-a-page-move) with a trusted profile |
+| Should this page be indexed, and what did Google last see? | [`indexing_review`](EXAMPLES.md#check-indexing-intent) with a trusted profile |
 | What evidence might explain the drop? | [`diagnose_drop`](EXAMPLES.md#check-a-recovery) |
 | Has the improvement lasted? | [`recovery_status`](EXAMPLES.md#check-a-recovery) |
 | What changed after a release? | [`release_impact`](EXAMPLES.md#check-a-recovery) |
@@ -39,7 +40,7 @@ Give the agent [read-only access](SETUP.md). Start with [`portfolio_priorities({
 | Which page should we investigate this week? | [`weekly_review`](EXAMPLES.md#choose-one-investigation) |
 | Has a competing page changed since the last check? | `competitor_history` |
 | Which AI answers cited the site? | `citation_history` |
-| What happened to the change we asked an agent to make? | `verification_trail` |
+| What happened to the change we asked an agent to make? | [`verification_trail`](EXAMPLES.md#follow-a-work-order) |
 | Which pages and queries moved? | `search_changes`, `investigate_search` |
 | Which titles, headings, canonical URLs, links or page text changed between saved checks? | `page_changes` |
 | Did organic visits move too? | `organic_traffic` for a linked Google Analytics 4 property |
@@ -53,7 +54,7 @@ The menu page lost 59 clicks worldwide. That figure covers more countries than t
 
 ## Access and cost
 
-- **52 tools** are listed by the server. 38 are read-only. A read token can access every site in the workspace. Give each trusted agent a separate token.
+- **53 tools** are listed by the server. 39 are read-only. A read token covers general reports across the workspace. Indexing details and repair previews also require trust on the selected site. Give each agent a separate token.
 - **Share extra context per site.** Under **Site history › Agent context › Agent access**, trust a profile to share goals, priority pages, watch values, release details, decisions and handovers. Only a trusted profile with both read and write access can append a `save_handover` report. Keep customer details and credentials out of shared text.
 - **The desktop licence includes the server.** Creating an agent token needs an active licence. See [pricing](https://slyfar.com/pricing/) or explore [the sample workspace](https://slyfar.com/demo/) without an account.
 - **Paid data is optional.** The examples read stored data. Running paid checks requires a write grant, provider credentials and available spend budget.

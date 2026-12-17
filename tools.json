@@ -1693,7 +1693,7 @@
             "maximum": 10
           },
           "forceWebSearch": {
-            "description": "Enable live web search on LLM visibility runs (default true).",
+            "description": "Require ChatGPT to search the web (default true). Gemini decides whether to search.",
             "type": "boolean"
           },
           "isCostProofRun": {

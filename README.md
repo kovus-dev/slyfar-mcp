@@ -61,3 +61,5 @@ The menu page lost 59 clicks worldwide. That figure covers more countries than t
 - **Choose what to share.** Slyfar keeps the workspace on your computer. An agent can send the results it reads to its model provider. Review that provider’s data settings before sharing client information.
 
 [Desktop setup](https://slyfar.com/guide/) · [Deploy verification guide](https://slyfar.com/guide/verify-seo-changes/) · [Privacy](https://slyfar.com/privacy/) · [Support](https://slyfar.com/support/)
+
+Slyfar is made by [Kovus](https://kovus.dev/). The documentation, configuration examples and tool schemas in this repository are MIT licensed ([LICENSE](LICENSE)); the Slyfar app is not ([terms](https://slyfar.com/terms/)).

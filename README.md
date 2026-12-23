@@ -2,7 +2,7 @@
 
 Ask Claude Code, Codex or Cursor to check all your sites, explain what needs attention first and show how to verify a fix.
 
-[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.14.1**. The server ships with the [desktop app](https://slyfar.com/download/).
+[Slyfar](https://slyfar.com/from/github) is a desktop SEO app for Linux, macOS and Windows. Its Model Context Protocol (MCP) server runs on your computer. This repository contains connection examples, the [tool reference](TOOLS.md) and [machine-readable schemas](tools.json) for **Slyfar 1.15.0**. The server ships with the [desktop app](https://slyfar.com/download/).
 
 [Try the browser demo](https://slyfar.com/demo/) · [Connect an agent](SETUP.md) · [Read the examples](EXAMPLES.md) · [Licence terms](https://slyfar.com/licence/)
 
@@ -54,7 +54,7 @@ The menu page lost 59 clicks worldwide. That figure covers more countries than t
 
 ## Access and cost
 
-- **53 tools** are listed by the server. 39 are read-only. A read token covers general reports across the workspace. Indexing details and repair previews also require trust on the selected site. Give each agent a separate token.
+- **65 tools** are listed by the server. 47 are read-only. A read token covers general reports across the workspace. Indexing details and repair previews also require trust on the selected site. Give each agent a separate token.
 - **Share extra context per site.** Under **Site history › Agent context › Agent access**, trust a profile to share goals, priority pages, watch values, release details, decisions and handovers. Only a trusted profile with both read and write access can append a `save_handover` report. Keep customer details and credentials out of shared text.
 - **The desktop licence includes the server.** Creating an agent token needs an active licence. See [pricing](https://slyfar.com/pricing/) or explore [the sample workspace](https://slyfar.com/demo/) without an account.
 - **Paid data is optional.** The examples read stored data. Running paid checks requires a write grant, provider credentials and available spend budget.

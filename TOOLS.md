@@ -1,4 +1,4 @@
-# Slyfar 1.14.1 · 53 MCP tools
+# Slyfar 1.15.0 · 65 MCP tools
 
 The [full catalogue](tools.json) contains the names, descriptions, JSON input schemas and annotations returned by MCP `tools/list`. Search it for a tool name to see the accepted arguments. The table lists fields marked as required by each schema. Some actions also need a site, job or other identifier at runtime.
 
@@ -27,6 +27,14 @@ The [full catalogue](tools.json) contains the names, descriptions, JSON input sc
 | `investigate_period` | Investigate two selected periods | `site` |
 | `fix_history` | Review verified and outstanding fixes | `site` |
 | `answer_trends` | Compare mentions, citations and recommendations | `site` |
+| `answer_providers` | Read saved answers and the providers they name | `site` |
+| `visibility_queue` | Find assigned checks and the next reading for each answer | `site` |
+| `chatgpt_evidence` | Explore reported ChatGPT searches and sources for a trusted site | `site` |
+| `recommendation_insights` | See reviewed competitors and source hosts by buyer need | `site` |
+| `visibility_prompts` | List browser checks assigned to this profile | `site` |
+| `recommendation_recheck` | Compare reviewed answers around a confirmed website change | `site` |
+| `answer_review` | Read an approved question and its saved answer for review | `site` |
+| `question_set` | Read the site AI question set and draft | `site` |
 | `site_history` | Compare site history by date | `site` |
 | `next_best_action` | Choose the next investigation | See schema |
 | `opportunity_watch` | Recheck a page or site | `site` |
@@ -60,6 +68,10 @@ Both tools default to `dryRun: true`. Review the estimate and remaining budget b
 | Tool | Purpose | Required fields |
 | --- | --- | --- |
 | `save_handover` | Save an agent handover | `site`, `checked`, `conclusion`, `next`, `evidence`, `reviewOn`, `clientKey` |
+| `answer_providers_save` | Save the providers one answer names | `site`, `answerId`, `sha`, `rulesVersion`, `providers`, `clientKey` |
+| `visibility_import` | Record the result of an assigned browser check | `site`, `assignmentId`, `observedAt`, `outcome` |
+| `answer_reading_save` | Submit one independent reading of a saved answer | `site`, `answerId`, `sha`, `revision`, `reader`, `rosterKey`, `rows` |
+| `question_set_draft` | Draft, edit, restore or discard AI questions | `site`, `action` |
 | `snapshot_run` | Run a free data snapshot | See schema |
 | `release_manage` | Log releases, freezes and verdicts | `action` |
 | `report_export` | Export a client report | See schema |

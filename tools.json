@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "sites_find",
-      "description": "Find tracked sites by name, domain, slug or ID. Returns identifiers and whether Search Console and Analytics are linked, without local paths. Pass nextCursor as cursor for more.",
+      "description": "Find tracked sites by name, domain, slug or ID. Returns identifiers, whether Search Console and Analytics are linked, and siteTrust (none, read or read_write) for this profile, without local paths. Check siteTrust before using a tool that needs site trust. Null means the setting cannot be read. Pass nextCursor as cursor for more.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -150,7 +150,7 @@
     },
     {
       "name": "search_changes",
-      "description": "Investigate a change in Search Console traffic for one site. Compare consecutive periods and rank pages and queries by clicks gained and lost, including impressions, positions and coverage caveats. Reads local data only.",
+      "description": "Investigate a change in Search Console traffic for one site. Compare consecutive periods and rank pages and queries by clicks gained and lost, including impressions, positions and coverage caveats. When the owner has set target searches, targetSearches separates them from searches outside the target. Judge rankings by its matched figures. Reads local data only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -604,7 +604,7 @@
     },
     {
       "name": "site_context",
-      "description": "Read the owner’s site goal, priority pages, decisions, watches, shared business outcomes, release evidence and unverified handovers. Use a section for detail. Pass a draftKey from probes or suggestions separately for an unsent Work Order preview. Requires site trust.",
+      "description": "Read the owner’s site goal, priority pages, target searches, decisions, watches, shared business outcomes, release evidence and unverified handovers. Use a section for detail. Pass a draftKey from probes or suggestions separately for an unsent Work Order preview. Requires site trust.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -637,7 +637,8 @@
               "samples",
               "inspections",
               "loss",
-              "outcomes"
+              "outcomes",
+              "targets"
             ]
           },
           "offset": {
@@ -986,6 +987,994 @@
       }
     },
     {
+      "name": "answer_providers",
+      "description": "Read saved AI answers that still need their providers listed, with the rules to apply. Pass answerId from visibility_queue without days or offset to read one pending answer. Or set view to named for the providers already read, with spellings of one business grouped. You do the reading. No model call, collection or spend. Requires site trust. Saved answers leave the unread list, so call again after saving.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "answerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "named"
+            ]
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 366
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read saved answers and the providers they name",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "answer_providers_save",
+      "description": "Save the providers you read in one saved answer. Pass the answerId, sha and rulesVersion from answer_providers. Every name must be written in that answer and none may be the site’s own business. An empty list is valid. Use the same clientKey when retrying. Saved as an attributed, unverified agent read. Requires site trust and read and write grants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "answerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rulesVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "providers": {
+            "maxItems": 60,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 120
+            }
+          },
+          "clientKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "site",
+          "answerId",
+          "sha",
+          "rulesVersion",
+          "providers",
+          "clientKey"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Save the providers one answer names",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "visibility_queue",
+      "description": "See your active assignments and unfinished answers linked to approved questions at one trusted site. To find one desktop answer, pass answerId. Follow guide.next and give the assignmentId to visibility_prompts or the answerId to the indicated tool. A second reading needs a different model. Only the owner may decide. Read-only access never permits submissions. Follow nextOffset with the same stage and restart after changes. Retired questions are historical. Counts include skippedOnPage records with unreadable answers. Check limited before reporting totals. No collection or spending.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "assigned",
+              "providers",
+              "first",
+              "second",
+              "owner"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "answerId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find assigned checks and the next reading for each answer",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "chatgpt_evidence",
+      "description": "Read private DataForSEO ChatGPT evidence on a trusted site. Start with answers or view=searches for wording grouped by buyer need. Use searchId to list supporting answers and answerId alone for the reported searches, brands, retrieved pages and final sources. Keep the same filters and use nextOffset. Null means unavailable. Check incomplete for partial evidence and limited for capped samples or filters. Matches concern saved page titles or headings only. A brand is not a recommendation. No paid calls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "answers",
+              "searches"
+            ]
+          },
+          "answerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "searchId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "need": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Explore reported ChatGPT searches and sources for a trusted site",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recommendation_insights",
+      "description": "Read owner-reviewed discovery answers for a trusted site. Start with competitors, then follow guide.next or filter by a returned need, version and engine. Use view=sources for cited hosts and view=pages for individual cited pages. A recurring page was cited on separate days. Addresses stay private. For evidence pass exactly one provider ID, host or page. Claims count owner-checked quotes by the strongest supporting page. A conflict means cited pages disagree, so report both sides. For totals across all matching answers, use scope=history without before. The default batch covers up to 500 answers. Never add batch totals. Keep the filters, before and stamp for nextOffset and evidence. If the stamp is refused, the evidence changed, so start again. For older answers follow guide.older. Missing coverage is unknown. A source host cannot prove a claim.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "batch",
+              "history"
+            ]
+          },
+          "stamp": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$"
+          },
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "need": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "gemini",
+              "claude",
+              "perplexity",
+              "google_ai_mode",
+              "google_aio"
+            ]
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "competitors",
+              "sources",
+              "pages",
+              "evidence"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "provider": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "host": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 253,
+            "pattern": "^[a-z0-9.-]+$"
+          },
+          "page": {
+            "type": "object",
+            "properties": {
+              "answerId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+              },
+              "position": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "answerId",
+              "position"
+            ],
+            "additionalProperties": false
+          },
+          "before": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "observedAt": {
+                "type": "string",
+                "maxLength": 64,
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "answerId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "version",
+              "observedAt",
+              "answerId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "See reviewed competitors and source hosts by buyer need",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "visibility_prompts",
+      "description": "List pending browser checks assigned by the owner to this trusted read and write profile. Keep exact wording and context. Page before submitting, then refresh from offset zero. No permission to spend or open a browser is implied.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List browser checks assigned to this profile",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "visibility_import",
+      "description": "Submit one assigned browser check before expiry. For complete only, include answer with freshSession=true, a new opaque sessionId, exact prompt, locale, target fields, actual model (null if unknown), verbatim visible text and citationState. Exclude private details and session links. Use sourceTitles for unlinked titles. For blocked, cached or partial results omit answer. Retry only the identical receipt. This cannot approve an answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "skipped",
+              "blocked",
+              "failed",
+              "rate_limited",
+              "cached",
+              "partial"
+            ]
+          },
+          "answer": {
+            "type": "object",
+            "properties": {
+              "engine": {
+                "type": "string",
+                "enum": [
+                  "chatgpt",
+                  "gemini",
+                  "claude",
+                  "perplexity",
+                  "google_ai_mode"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "const": "browser"
+              },
+              "mode": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\p{Cc}\\p{Cf}]+$"
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\p{Cc}\\p{Cf}]+$"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[^\\p{Cc}\\p{Cf}]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "locale": {
+                "type": "string",
+                "pattern": "^[a-z]{2}-[A-Z]{2}$"
+              },
+              "sessionId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,96}$"
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 64000
+              },
+              "citationState": {
+                "type": "string",
+                "enum": [
+                  "complete",
+                  "incomplete",
+                  "unknown"
+                ]
+              },
+              "citations": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "sourceTitles": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "freshSession": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "engine",
+              "method",
+              "mode",
+              "location",
+              "model",
+              "locale",
+              "sessionId",
+              "prompt",
+              "text",
+              "citationState",
+              "freshSession"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "site",
+          "assignmentId",
+          "observedAt",
+          "outcome"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Record the result of an assigned browser check",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recommendation_recheck",
+      "description": "With site trust, list confirmed deployments, plans and discovery questions. Use metric retired_service for branded questions and owner-confirmed services by position. Follow nextSection and nextOffset with the same metric. For services, trend counts answers per engine that still presented one as current, with dates. Follow guide.choose to compare with orderId, planId, questionId, an unaffected discovery controlId and, for a branded comparison, offerId. Only explicit withdrawals count. Keep the selection when paging. No causal inference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "metric": {
+            "type": "string",
+            "const": "retired_service"
+          },
+          "offerId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "orderId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "planId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "questionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "controlId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "orders",
+              "plans",
+              "questions",
+              "offers"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare reviewed answers around a confirmed website change",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "answer_review",
+      "description": "List versioned answers needing a reading, or read one answer and its business list by answerId. Follow every nextTextOffset and nextBusinessOffset using section, offset and the original sha and rosterKey before judging. Requires a trusted profile with read access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "answerId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rosterKey": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "text",
+              "businesses"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read an approved question and its saved answer for review",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "answer_reading_save",
+      "description": "Submit one independent model reading after answer_review. Use the real reader model name, sha, revision and rosterKey from the answer. Quote the saved text for each judgement. Only the owner can accept it. Requires site trust and read and write access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "answerId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reader": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[^\\p{Cc}\\p{Cf}]+$"
+          },
+          "rosterKey": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rows": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "businessId": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+                },
+                "alias": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "identity": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "probable",
+                    "ambiguous",
+                    "wrong_entity"
+                  ]
+                },
+                "position": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "shortlistOrder": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "overall_first",
+                    "conditional_first",
+                    "shortlist",
+                    "neutral",
+                    "discouraged",
+                    "unknown"
+                  ]
+                },
+                "need": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "condition": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "warning": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "strength": {
+                  "type": "string",
+                  "enum": [
+                    "explicit",
+                    "suggested",
+                    "unclear"
+                  ]
+                },
+                "line": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "quote": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "businessId",
+                "alias",
+                "identity",
+                "position",
+                "shortlistOrder",
+                "role",
+                "need",
+                "condition",
+                "warning",
+                "reason",
+                "strength",
+                "line"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "siteAbsent": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "site",
+          "answerId",
+          "sha",
+          "revision",
+          "reader",
+          "rosterKey",
+          "rows"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Submit one independent reading of a saved answer",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "question_set",
+      "description": "Read a trusted site’s approved active AI question set, any unapproved draft waiting for owner review, and recent retired version metadata. Includes question IDs, exact wording, locale and any omitted counts. When paging, pass the original version for active or draftId for draft along with section and offset. Local data only. Requires site trust and read grant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "section": {
+            "description": "Read only the active version or only the unapproved draft, for example when paging.",
+            "type": "string",
+            "enum": [
+              "active",
+              "draft"
+            ]
+          },
+          "version": {
+            "description": "The version from the first active page.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "draftId": {
+            "description": "The draft ID from the first draft page.",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,96}$"
+          },
+          "offset": {
+            "description": "Question index to start from when continuing a paged section (requires section).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read the site AI question set and draft",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "question_set_draft",
+      "description": "Import, edit, restore or discard an unapproved AI question set draft on a trusted site. Up to 20 questions, each branded or discovery (with one buyer need), no repeated ID or wording. Pass the draftId you read to edit or discard, or a version number to restore. Never approves or retires a version; only the owner can decide. Requires site trust and read and write grants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320,
+            "description": "Exact tracked domain, slug or siteUid. Use sites_find to resolve a name."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "import",
+              "edit",
+              "discard",
+              "restore"
+            ]
+          },
+          "questions": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,96}$"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "branded",
+                    "discovery"
+                  ]
+                },
+                "need": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "id",
+                "text",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "locale": {
+            "type": "string",
+            "pattern": "^[a-z]{2}-[A-Z]{2}$"
+          },
+          "draftId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,96}$"
+          },
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "site",
+          "action"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Draft, edit, restore or discard AI questions",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "site_history",
       "description": "See how a tracked site stood on a particular date or compare two saved periods. Includes dated Search Console, organic and AI traffic, AI answers and citations, rankings, page checks and release evidence. No new collection or spend.",
       "inputSchema": {
@@ -1201,7 +2190,7 @@
     },
     {
       "name": "client_brief",
-      "description": "Draft an unsent client update from saved search data and a matching organic traffic window. Include dates, coverage gaps and next checks. No export, delivery or publishing.",
+      "description": "Draft an unsent client update from saved search data and a matching organic traffic window. Include dates, coverage gaps and next checks. If the newest dates are late or have gaps, use the latest two complete periods and say so in search.fallback. No export, delivery or publishing.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1493,7 +2482,7 @@
     },
     {
       "name": "status",
-      "description": "Inspect daemon health, active background runs, triage counts, DataForSEO UTC/local budget headroom, pending receipts, and credential status. Active jobs come 25 at a time: pass `activeJobsPage.nextCursor` as `jobsCursor` for more.",
+      "description": "Inspect daemon health, active background runs, triage counts, DataForSEO UTC/local budget headroom, pending receipts, and credential status. `connection` names this profile and whether it can write. Active jobs come 25 at a time: pass `activeJobsPage.nextCursor` as `jobsCursor` for more.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1568,7 +2557,7 @@
     },
     {
       "name": "snapshot_run",
-      "description": "Queue a free Search Console, Analytics, PageSpeed and site health snapshot. Provide exactly one of siteUid, slug, clientGroup or allSites. Only set allSites to true for an explicit whole-workspace request.",
+      "description": "Queue a free Search Console, Analytics, PageSpeed and site health snapshot. Provide exactly one of siteUid, slug, clientGroup or allSites. Only set allSites to true for an explicit whole-workspace request. After editing one site, set pagesOnly to read just its priority pages and the pages with an unconfirmed business claim again.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1596,6 +2585,10 @@
               "prospect",
               "custom"
             ]
+          },
+          "pagesOnly": {
+            "description": "For one site: skip the snapshot and check its priority pages and open claims again. Follow the returned job with wait.",
+            "type": "boolean"
           },
           "async": {
             "description": "Return the queued job at once (default true); false waits for it to finish.",
@@ -2704,7 +3697,7 @@
     },
     {
       "name": "facts_and_proof_save",
-      "description": "Save a verified fact (with optional AU ABN modulus-89 validation), a local proof item or a site decision. Agent tokens may save facts with sourceKind \"site_facts_file\" only, and cannot change a fact the owner confirmed or a register recorded; local proof, decisions, ABR lookups and site-facts.json syncs are owner actions.",
+      "description": "Save a verified fact (with optional AU ABN modulus-89 validation), a local proof item or a site decision. Agent tokens may only save facts with sourceKind \"site_facts_file\". Only the owner may change retired services or facts confirmed by the owner or a register. Local proof, decisions, ABR lookups and site-facts.json syncs are owner actions.",
       "inputSchema": {
         "type": "object",
         "properties": {

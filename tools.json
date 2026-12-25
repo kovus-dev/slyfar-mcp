@@ -1196,7 +1196,7 @@
     },
     {
       "name": "recommendation_insights",
-      "description": "Read owner-reviewed discovery answers for a trusted site. Start with competitors, then follow guide.next or filter by a returned need, version and engine. Use view=sources for cited hosts and view=pages for individual cited pages. A recurring page was cited on separate days. Addresses stay private. For evidence pass exactly one provider ID, host or page. Claims count owner-checked quotes by the strongest supporting page. A conflict means cited pages disagree, so report both sides. For totals across all matching answers, use scope=history without before. The default batch covers up to 500 answers. Never add batch totals. Keep the filters, before and stamp for nextOffset and evidence. If the stamp is refused, the evidence changed, so start again. For older answers follow guide.older. Missing coverage is unknown. A source host cannot prove a claim.",
+      "description": "Read owner-reviewed discovery answers for a trusted site. Start with competitors, then follow guide.next or filter by a returned need, version and engine. Use view=reasons for why answers picked or cautioned against competitors, view=sources for cited hosts and view=pages for individual cited pages. Reason topics are grouped by wording. They report what answers said, not verified facts. A recurring page was cited on separate days. Addresses stay private. For evidence pass exactly one provider ID, host, page or reason topic. Claims count owner-checked quotes by the strongest supporting page. A conflict means cited pages disagree, so report both sides. For totals across all matching answers, use scope=history without before. The default batch covers up to 500 answers. Never add batch totals. Keep the filters, before and stamp for nextOffset and evidence. If the stamp is refused, the evidence changed, so start again. For older answers follow guide.older. Missing coverage is unknown. A source host cannot prove a claim.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1242,6 +1242,7 @@
             "type": "string",
             "enum": [
               "competitors",
+              "reasons",
               "sources",
               "pages",
               "evidence"
@@ -1280,6 +1281,31 @@
               "position"
             ],
             "additionalProperties": false
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "price",
+              "experience",
+              "specialist",
+              "reviews",
+              "local",
+              "range",
+              "speed",
+              "support",
+              "contract",
+              "personal",
+              "quality",
+              "size",
+              "other"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "favour",
+              "reservation"
+            ]
           },
           "before": {
             "type": "object",
@@ -1519,7 +1545,7 @@
     },
     {
       "name": "recommendation_recheck",
-      "description": "With site trust, list confirmed deployments, plans and discovery questions. Use metric retired_service for branded questions and owner-confirmed services by position. Follow nextSection and nextOffset with the same metric. For services, trend counts answers per engine that still presented one as current, with dates. Follow guide.choose to compare with orderId, planId, questionId, an unaffected discovery controlId and, for a branded comparison, offerId. Only explicit withdrawals count. Keep the selection when paging. No causal inference.",
+      "description": "With site trust, list confirmed deployments, plans and discovery questions. Use metric retired_service for branded questions and owner-confirmed services by position. Follow nextSection and nextOffset with the same metric. For services, trend counts answers per engine that still presented one as current, with dates. Follow guide.choose to compare with orderId, planId, questionId, an unaffected discovery controlId and, for a branded comparison, offerId. Only explicit withdrawals count. followUps lists the checks an owner queued after a change, with dated rounds and an outcome of pending, insufficient, unchanged, improved, declined or regressed. Add round to compare one. Keep the selection when paging. No causal inference.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1554,13 +1580,19 @@
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{1,96}$"
           },
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
           "section": {
             "type": "string",
             "enum": [
               "orders",
               "plans",
               "questions",
-              "offers"
+              "offers",
+              "followUps"
             ]
           },
           "offset": {
